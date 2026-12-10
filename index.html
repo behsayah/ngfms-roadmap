@@ -116,6 +116,11 @@ ol.steps li{padding:6px 0}
       <div class="waffle" id="waffle"></div>
     </section>
     <section class="card" style="margin-top:20px">
+      <h2 data-t="tTitle">منتظر تست شما</h2>
+      <p class="muted" data-t="tSub">بخش‌هایی که ساخته شده و هنوز تست نکرده‌اید. هر مورد فقط وقتی برداشته می‌شود که بگویید تستش کردید.</p>
+      <div class="scroll"><table class="extras stack" id="tests"></table></div>
+    </section>
+    <section class="card" style="margin-top:20px">
       <h2 data-t="xTitle">کارهای خارج از ۵۰ مورد و زمان هر کدام</h2>
       <p class="muted" data-t="xSub">هیچ کاری بدون تصمیم شما کنار گذاشته نمی‌شود. هر مورد اینجا با زمان توافق‌شده‌اش دیده می‌شود.</p>
       <div class="scroll"><table class="extras stack" id="extras"></table></div>
@@ -172,6 +177,24 @@ const STEPS=[
  ['مایل‌استون ۳، بخش‌های ۶ تا ۹','Milestone 3, parts 6 to 9','me'],
  ['بعد از staging و با تأیید شما: مدیر کل پلتفرم و صفحه وضعیت سرور','After staging, on your go: platform super user and server status page','me'],
 ];
+/* Built but not yet tested by the PO (PO rule 2026-12-10): leaves only on his word. [fa, en, built, commit] */
+const TESTS=[
+ ['ساختار شرکت، مزرعه و جایگاه با ویزارد ساخت مزرعه','Company, farm and place structure with the farm wizard','۸ دسامبر','df01fe0'],
+ ['اعضا و دسترسی، نقش‌ها و ویرایشگر دسترسی','Members and access, roles and the access editor','۹ دسامبر','d697ace'],
+ ['اعلان‌ها و صندوق اعلان','Notifications and the inbox','۸ دسامبر','76650c8'],
+ ['پروفایل من و دستگاه‌های من','My profile and my devices','۹ دسامبر','62e9b09'],
+ ['تنظیمات: گونه و نژاد، واحدها، کالاها و مواد اولیه','Settings: species and breeds, units, items and feed materials','۹ دسامبر','e2d2e68'],
+ ['کارهای دوره‌ای و تقویم','Recurring work and the calendar','۸ دسامبر','c95ff37'],
+ ['گزارش روزانه: ویزارد تازه، مرور پیش‌فرض، برگه چاپی A4، اعلان ویرایش','Daily report: new wizard, review first, A4 print sheet, edit notice','۱۰ دسامبر','4f74a76'],
+ ['دام، بخش ۱: ثبت دام، پلاک و شناسه مرجع','Livestock part 1: record, tags and reference id','۱۰ دسامبر','bede6ce'],
+ ['دام، بخش ۲: فهرست، جستجوی پیشرفته و خروجی Excel','Livestock part 2: list, advanced search and Excel export','۱۰ دسامبر','1f10d00'],
+ ['دام، بخش ۳: پروفایل دام، ویرایش با سابقه، خانواده','Livestock part 3: profile, edits with history, family','۱۰ دسامبر','d5052f9'],
+ ['دام، بخش ۴: ورود گروهی از Excel با بازبینی','Livestock part 4: bulk Excel import with review','۱۰ دسامبر','ca5e19d'],
+];
+function tests(){
+  const h=lang==='fa'?['بخش','ساخته شده','commit']:['Part','Built','Commit'];
+  document.getElementById('tests').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${TESTS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[2].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('دسامبر','Dec')}</td><td dir="ltr">${e[3]}</td></tr>`).join('')}</tbody>`;
+}
 const EXTRAS=[
  ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','منتظر جواب پشتیبانی سرور (DNS)','Waiting for server support (DNS)','doing'],
  ['مدیر کل پلتفرم (super user)','Platform super user','بعد از staging، با تأیید شما','After staging, on your go','wait'],
@@ -283,6 +306,8 @@ const T={
  nextSub:['برچسب کنار هر قدم می‌گوید چه کسی آن را انجام می‌دهد.','The tag beside each step says who does it.'],
  wTitle:['۵۰ مورد ضروری، هر کدام در چه مرحله‌ای است','The 50 required items, stage by stage'],
  wSub:['هر خانه یک مورد است. رنگ، مرحله‌ای است که به آن رسیده. با فیلتر، فقط یک مایل‌استون را ببینید.','Each square is one item, coloured by the stage it has reached. Filter to one milestone.'],
+ tTitle:['منتظر تست شما','Waiting for your test'],
+ tSub:['بخش‌هایی که ساخته شده و هنوز تست نکرده‌اید. هر مورد فقط وقتی برداشته می‌شود که بگویید تستش کردید.','Parts that are built and you have not tested yet. Each leaves only when you say you tested it.'],
  xTitle:['کارهای خارج از ۵۰ مورد و زمان هر کدام','Work outside the 50 items, and when each happens'],
  xSub:['هیچ کاری بدون تصمیم شما کنار گذاشته نمی‌شود. هر مورد اینجا با زمان توافق‌شده‌اش دیده می‌شود.','Nothing is dropped without your decision. Each item shows here with its agreed time.'],
  vTitle:['نمودارهای D3 نرم‌افزار: هر کدام چه نشان می‌دهد','The software\'s D3 charts: what each one shows'],
@@ -310,7 +335,7 @@ function texts(){
     .attr('aria-pressed',d=>d===filt).text(d=>d===0?(lang==='fa'?'همه':'All'):(lang==='fa'?'مایل‌استون '+nf(d):'Milestone '+d))
     .on('click',(e,d)=>{filt=d;texts()});
   d3.select('#chips').selectAll('button').filter(d=>d===1).remove();
-  waffle();detail();draw();extras();vizCards();
+  waffle();detail();draw();tests();extras();vizCards();
 }
 
 function detail(){
