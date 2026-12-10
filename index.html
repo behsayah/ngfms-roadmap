@@ -74,6 +74,25 @@ ol.steps li{padding:6px 0}
 .vfig svg{position:absolute;inset:0;width:100%;height:100%}
 .vmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
 .vmeta b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #7f9e88;background:transparent;color:#f3f1e7;font:inherit;font-size:15px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--wheat);color:#1b2a21;border-color:var(--wheat);font-weight:600}
+.page[hidden]{display:none}
+.sysfig{position:relative;min-width:920px;height:520px}
+.sysfig svg{position:absolute;inset:0;width:100%;height:100%}
+.syskey{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:8px 0}
+.syskey i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px;border:2px solid}
+.node{cursor:pointer}.node:focus-visible rect{stroke:var(--wheat);stroke-width:3}
+.pathfig{position:relative}
+.pathfig svg{display:block;width:100%}
+.phases{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:14px}
+.phase{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.phase h3{margin:0;font-size:18px}
+.phase .pbar{height:12px;border-radius:6px;overflow:hidden;background:var(--s0);display:flex}
+.phase ul{margin:0;padding-inline-start:18px;font-size:14px}
+.phase li{padding:3px 0}
+.phase.now{border-color:var(--band);box-shadow:0 0 0 2px color-mix(in srgb,var(--band) 30%,transparent)}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:var(--s1);color:#1b2a21;width:max-content}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.fig{min-height:820px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -91,11 +110,12 @@ ol.steps li{padding:6px 0}
       <button class="lang" id="lang" type="button">English</button>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
   </div>
 </header>
 
 <main class="band">
-  <div class="wrap">
+  <div class="wrap page" id="page-road">
     <div class="legend" id="legend"></div>
     <div class="fig" id="road"><svg id="svg" role="img" aria-label="roadmap"></svg></div>
     <p class="muted" data-t="hint">روی هر ایستگاه کلیک کنید تا بخش‌ها و کارهای بعدی آن را ببینید.</p>
@@ -132,6 +152,30 @@ ol.steps li{padding:6px 0}
       <div class="viz" id="viz"></div>
     </section>
     <p class="foot" data-t="foot">وضعیت تا ۱۰ دسامبر ۲۰۲۶، از docs/milestones/ROADMAP.md و جدول ۵۰ مورد ضروری H04.</p>
+  </div>
+  <div class="wrap page" id="page-system" hidden>
+    <section class="card">
+      <h2 data-t="sysTitle">ساختار نرم‌افزار و دامنه‌ها</h2>
+      <p class="muted" data-t="sysSub">از کاربر تا داده: هر جعبه یک بخش است. روی هر جعبه بزنید تا کاربردش را ببینید.</p>
+      <div class="syskey" id="syskey"></div>
+      <div class="scroll"><div class="sysfig" id="sysfig"><svg id="syssvg" role="img" aria-label="system"></svg></div></div>
+    </section>
+    <section class="card" style="margin-top:20px" id="sysdetail" aria-live="polite"></section>
+  </div>
+  <div class="wrap page" id="page-path" hidden>
+    <section class="card">
+      <h2 data-t="pathTitle">مسیر انجام پروژه</h2>
+      <p class="muted" data-t="pathSub">دو مسیر کنار هم: ساخت نرم‌افزار و راه‌اندازی روی سرور برای تست خانواده. رنگ هر نقطه وضعیت آن را نشان می‌دهد.</p>
+      <div class="syskey" id="pathkey"></div>
+      <div class="pathfig" id="pathfig"><svg id="pathsvg" role="img" aria-label="project path"></svg></div>
+    </section>
+  </div>
+  <div class="wrap page" id="page-phases" hidden>
+    <section class="card">
+      <h2 data-t="phTitle">فازهای انتشار (release)</h2>
+      <p class="muted" data-t="phSub">انتشار اول همان ۵۰ مورد ضروری است. بقیه قابلیت‌ها طبق تصمیم‌های مستندات تحویل در انتشارهای بعدی می‌آیند.</p>
+      <div class="phases" id="phases"></div>
+    </section>
   </div>
 </main>
 <div class="tip" id="tip"></div>
@@ -172,7 +216,7 @@ const STEPS=[
  ['مرور صفحه‌ها در مرورگر روی Mac (مایل‌استون ۲) و صفحه دام‌ها با جستجو، Excel، پروفایل و ورود از Excel','Browser walkthrough on the Mac (milestone 2) and the animals page with search, Excel, profile and Excel import','you'],
  ['مرور سه اصلاح گزارش روزانه: ویزارد، «مرور گزارش‌ها» و مجوز اصلاح','Review the three daily report changes: wizard, overview and correction permission','you'],
  ['رفع هر اشکالی که در مرور Mac پیدا شود','Fix anything the Mac walkthrough finds','me'],
- ['ادامه staging روی avingen.ir بعد از جواب پشتیبانی سرور (DNS)','Continue staging on avingen.ir once server support answers (DNS)','both'],
+ ['staging: گواهی SSL و حساب‌های خانواده (DNS آماده است)','Staging: SSL certificate and family accounts (DNS is ready)','both'],
  ['مایل‌استون ۳، بخش ۶: وزن‌کشی و نمودار رشد','Milestone 3, part 6: weighing and the growth chart','me'],
  ['مایل‌استون ۳، بخش‌های ۷ تا ۹','Milestone 3, parts 7 to 9','me'],
  ['بعد از staging و با تأیید شما: مدیر کل پلتفرم و صفحه وضعیت سرور','After staging, on your go: platform super user and server status page','me'],
@@ -187,6 +231,7 @@ const TESTS=[
  ['کارهای دوره‌ای و تقویم','Recurring work and the calendar','۸ دسامبر','c95ff37'],
  ['گزارش روزانه: ویزارد تازه، مرور پیش‌فرض، برگه چاپی A4، اعلان ویرایش','Daily report: new wizard, review first, A4 print sheet, edit notice','۱۰ دسامبر','4f74a76'],
  ['گزارش روزانه: نام بخش مشکل، اعلان فقط برای ویرایش روزهای گذشته، پیش‌فرض هفته اخیر','Daily report: issue location shown, past-day edit notices only, last-week default','۱۰ دسامبر','0f1b961'],
+ ['گزارش روزانه: حالت هر روز، بررسی خودکار با میانگین، هشدار به مدیران، برگه چاپی به سبک جدول مرجع، ماه جاری، اسکرول باریک','Daily report: day status, automatic checks against the average, manager alarms, reference-table print sheet, current month, thin scrollbars','۱۰ دسامبر','2bde8fe'],
  ['دام، بخش ۱: ثبت دام، پلاک و شناسه مرجع','Livestock part 1: record, tags and reference id','۱۰ دسامبر','bede6ce'],
  ['دام، بخش ۲: فهرست، جستجوی پیشرفته و خروجی Excel','Livestock part 2: list, advanced search and Excel export','۱۰ دسامبر','1f10d00'],
  ['دام، بخش ۳: پروفایل دام، ویرایش با سابقه، خانواده','Livestock part 3: profile, edits with history, family','۱۰ دسامبر','d5052f9'],
@@ -198,7 +243,9 @@ function tests(){
   document.getElementById('tests').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${TESTS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[2].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('دسامبر','Dec')}</td><td dir="ltr">${e[3]}</td></tr>`).join('')}</tbody>`;
 }
 const EXTRAS=[
- ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','منتظر جواب پشتیبانی سرور (DNS)','Waiting for server support (DNS)','doing'],
+ ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','DNS آماده شد (۱۰ دسامبر)؛ SSL و حساب‌ها بعد از گزارش روزانه','DNS ready (10 Dec); SSL and accounts after the daily report work','doing'],
+ ['نقشه راه و تازه‌ها داخل خود نرم‌افزار: مدیر سایت همه را می‌بیند، مدیران شرکت‌ها کارهای در دست و تازه منتشرشده را؛ هر انتشار تازه به مدیران شرکت‌ها اعلان می‌شود (BL-008)','Roadmap and news inside the app: site admins see all, company managers see work in progress and new releases; each release notifies company managers (BL-008)','بعد از staging، با تأیید شما','After staging, on your go','wait'],
+ ['آستانه‌های قابل تنظیم گزارش روزانه برای هر شرکت (BL-009)','Editable daily report thresholds per company (BL-009)','سؤال شده: الان یا مایل‌استون ۸','Asked: now or milestone 8','wait'],
  ['مدیر کل پلتفرم (super user)','Platform super user','بعد از staging، با تأیید شما','After staging, on your go','wait'],
  ['صفحه وضعیت سرور: RAM، CPU، فضای درایو E، سرویس‌ها، هشدار','Server status page: RAM, CPU, drive E space, services, alerts','همراه مدیر کل پلتفرم (BL-007)','With the platform super user (BL-007)','wait'],
  ['لایسنس و پلن‌های رایگان و پولی','Licensing and free or paid plans','با تأیید شما؛ سقف پلن رایگان و درگاه پرداخت هنوز باز است','On your go; free limits and payment gateway still open','wait'],
@@ -227,6 +274,139 @@ function extras(){
   const st={doing:['در جریان','In progress'],wait:['منتظر تأیید یا ورودی','Waiting for a go or input'],later:['بعداً','Later']};
   document.getElementById('extras').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${EXTRAS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[3]}</td><td><span class="st ${e[4]}">${st[e[4]][L()]}</span></td></tr>`).join('')}</tbody>`;
 }
+/* ===== Pages (PO 2026-12-10): roadmap, software structure, project path, release phases ===== */
+const PAGES=[['road','نقشه راه','Roadmap'],['system','ساختار نرم‌افزار','Software structure'],['path','مسیر پروژه','Project path'],['phases','فازهای انتشار','Release phases']];
+let page=(location.hash.match(/^#(system|path|phases)$/)||[])[1]||'road';
+function showPage(p){page=p;PAGES.forEach(([id])=>{document.getElementById('page-'+id).hidden=id!==p});
+  d3.select('#tabs').selectAll('button').attr('aria-selected',d=>d[0]===p);
+  try{history.replaceState(null,'',p==='road'?location.pathname:'#'+p)}catch(e){}
+  if(p==='system')drawSys();if(p==='path')drawPath();if(p==='phases')phases();if(p==='road')draw();}
+function tabs(){d3.select('#tabs').selectAll('button').data(PAGES).join('button').attr('class','tab').attr('type','button').attr('role','tab')
+  .attr('aria-selected',d=>d[0]===page).text(d=>lang==='fa'?d[1]:d[2]).on('click',(e,d)=>showPage(d[0]));}
+
+/* Software structure: who talks to whom. kind: new (NGFMS), legacy (old FMS, never touched), ext (outside services). */
+const SYS_KIND={new:['NGFMS (نرم‌افزار جدید)','NGFMS (new software)','var(--s3)'],legacy:['نرم‌افزار قدیمی، دست‌نخورده','Legacy software, untouched','#9aa59e'],ext:['سرویس بیرونی یا محیط کار','Outside service or workspace','var(--wheat)']};
+const SYS=[
+ {id:'users',c:0,r:0,kind:'ext',fa:'کاربران',en:'Users',sfa:'خانواده، مدیران و کارگران مزرعه',sen:'Family, managers, farm staff',dfa:'با مرورگر کامپیوتر یا گوشی وارد می‌شوند. فقط نشانی ngfms.avingen.ir را می‌بینند؛ ورود و رمز در auth.avingen.ir انجام می‌شود.',den:'They use a computer or phone browser. They only see ngfms.avingen.ir; sign-in and passwords happen at auth.avingen.ir.'},
+ {id:'mac',c:0,r:3,kind:'ext',fa:'Mac توسعه',en:'Development Mac',sfa:'کد، تست و ساخت نسخه',sen:'Code, tests, builds',dfa:'همه کد در پوشه NGFMS روی Mac است. همان‌جا تست می‌شود و نسخه سرور ساخته می‌شود؛ با SSH در یک دستور روی سرور نصب می‌شود.',den:'All code lives in the NGFMS folder on the Mac. It is tested and packaged there and installed on the server with one SSH command.'},
+ {id:'d-ngfms',c:1,r:0,kind:'new',fa:'ngfms.avingen.ir',en:'ngfms.avingen.ir',sfa:'نشانی نرم‌افزار',sen:'The app address',dfa:'نشانی اصلی NGFMS. صفحه‌ها از Web می‌آیند و هر درخواست /api به API می‌رود. رکورد DNS آن ۱۰ دسامبر ساخته شد؛ SSL بعد از گزارش روزانه.',den:'The main NGFMS address. Pages come from Web and every /api request goes to the API. Its DNS record was added on 10 Dec; SSL comes after the daily report work.'},
+ {id:'d-auth',c:1,r:1,kind:'new',fa:'auth.avingen.ir',en:'auth.avingen.ir',sfa:'ورود و رمز عبور',sen:'Sign-in and passwords',dfa:'صفحه ورود Keycloak. رمز، خروج از همه دستگاه‌ها و تغییر رمز اینجاست؛ خود نرم‌افزار هیچ رمزی نگه نمی‌دارد.',den:'The Keycloak sign-in page: passwords, sign-out everywhere and password change live here; the app itself never stores a password.'},
+ {id:'d-old',c:1,r:2,kind:'legacy',fa:'avingen.ir و api.avingen.ir',en:'avingen.ir and api.avingen.ir',sfa:'FMS قدیمی',sen:'Old FMS',dfa:'نرم‌افزار قدیمی که هنوز استفاده می‌شود. NGFMS به آن دست نمی‌زند؛ فقط در مایل‌استون ۹ داده‌اش خواندنی کپی و منتقل می‌شود.',den:'The old software still in use. NGFMS never touches it; in milestone 9 its data is copied read-only and migrated.'},
+ {id:'d-road',c:1,r:3,kind:'ext',fa:'behsayah.github.io',en:'behsayah.github.io',sfa:'همین نقشه راه',sen:'This roadmap',dfa:'نسخه عمومی همین صفحه برای خانواده، روی GitHub Pages. فقط HTML است، بدون کد و داده.',den:'The public copy of this page for the family, on GitHub Pages. HTML only, no code or data.'},
+ {id:'iis',c:2,r:1,kind:'ext',fa:'IIS روی Windows Server',en:'IIS on Windows Server',sfa:'دروازه، SSL',sen:'Gateway, SSL',dfa:'سرور فعلی شرکت (130.185.74.169). IIS هر نشانی را به سرویس درستش می‌فرستد (reverse proxy) و گواهی SSL را با Certify نگه می‌دارد.',den:'The company\'s current server (130.185.74.169). IIS sends each address to its service (reverse proxy) and keeps the SSL certificate with Certify.'},
+ {id:'web',c:3,r:0,kind:'new',fa:'Web (Next.js)',en:'Web (Next.js)',sfa:'پورت ۳۰۰۰',sen:'Port 3000',dfa:'صفحه‌های فارسی نرم‌افزار با سیستم طراحی DS-01. هیچ قانونی اینجا تصمیم نمی‌گیرد؛ همه چیز را از API می‌پرسد.',den:'The Persian pages, built on the DS-01 design system. No rule is decided here; everything is asked from the API.'},
+ {id:'api',c:3,r:1,kind:'new',fa:'API (NestJS)',en:'API (NestJS)',sfa:'پورت ۴۱۰۰',sen:'Port 4100',dfa:'قلب نرم‌افزار: مجوزها، قانون‌های کسب‌وکار (packages/domain)، سابقه تغییرات و ذخیره در پایگاه داده. هر شرکت فقط داده خودش را می‌بیند.',den:'The heart: permissions, business rules (packages/domain), audit trail and storage. Each company sees only its own data.'},
+ {id:'worker',c:3,r:2,kind:'new',fa:'Worker',en:'Worker',sfa:'کارهای پس‌زمینه',sen:'Background jobs',dfa:'هر ۱۵ ثانیه رویدادهای تازه را به اعلان و ایمیل تبدیل می‌کند و کارهای دوره‌ای را می‌سازد. صفحه وضعیت سرور هم بعداً از همین‌جا اندازه می‌گیرد.',den:'Every 15 seconds it turns new events into notifications and emails and creates recurring tasks. The server status page will also sample from here.'},
+ {id:'kc',c:3,r:3,kind:'new',fa:'Keycloak',en:'Keycloak',sfa:'پورت ۸۱۸۰',sen:'Port 8180',dfa:'هویت و ورود. API فقط شناسه کاربر را از توکن Keycloak می‌گیرد؛ مجوزها در خود NGFMS نگه داشته می‌شود.',den:'Identity and sign-in. The API takes only the user id from the Keycloak token; permissions stay inside NGFMS.'},
+ {id:'legacyapp',c:3,r:4,kind:'legacy',fa:'FMS قدیمی (Node 14)',en:'Old FMS (Node 14)',sfa:'دست‌نخورده',sen:'Untouched',dfa:'برنامه قدیمی روی همان سرور. هیچ قدمی بدون تأیید شما به آن نزدیک نمی‌شود.',den:'The old app on the same server. No step goes near it without your go.'},
+ {id:'mongo',c:4,r:1,kind:'new',fa:'MongoDB 8',en:'MongoDB 8',sfa:'پورت ۲۷۰۱۸، replica set',sen:'Port 27018, replica set',dfa:'داده NGFMS: دام، گزارش روزانه، موجودی، اعضا، سابقه تغییرات با زنجیره hash. هر ثبت مهم در یک تراکنش با audit و صف اعلان ذخیره می‌شود.',den:'NGFMS data: animals, daily reports, stock, members, hash-chained audit. Every important write is one transaction with its audit and notification queue.'},
+ {id:'mail',c:4,r:2,kind:'ext',fa:'ایمیل',en:'Email',sfa:'Mailpit روی Mac، SMTP بعداً',sen:'Mailpit on the Mac, SMTP later',dfa:'روی Mac ایمیل‌ها در Mailpit دیده می‌شود. روی سرور فعلاً ایمیل خاموش است و اعلان‌ها داخل برنامه است.',den:'On the Mac emails show in Mailpit. On the server email is off for now and notifications stay in the app.'},
+ {id:'kcdb',c:4,r:3,kind:'new',fa:'داده Keycloak',en:'Keycloak data',sfa:'روی درایو E',sen:'On drive E',dfa:'کاربران و رمزها، جدا از داده مزرعه.',den:'Users and passwords, apart from farm data.'},
+ {id:'mongo6',c:4,r:4,kind:'legacy',fa:'MongoDB 6 قدیمی',en:'Old MongoDB 6',sfa:'پورت ۲۷۰۱۷',sen:'Port 27017',dfa:'داده نرم‌افزار قدیمی. هرگز متوقف یا تغییر داده نمی‌شود.',den:'The old software\'s data. Never stopped or changed.'},
+];
+const SYS_LINKS=[['users','d-ngfms'],['users','d-auth'],['users','d-old'],['users','d-road'],['d-ngfms','iis'],['d-auth','iis'],['d-old','iis'],['iis','web'],['iis','api','/api'],['iis','kc'],['iis','legacyapp'],['api','mongo'],['worker','mongo'],['worker','mail'],['api','kc'],['kc','kcdb'],['legacyapp','mongo6'],['mac','iis','SSH'],['mac','d-road','push']];
+let sysSel='api';
+function drawSys(){
+  const fig=document.getElementById('sysfig');if(!fig||fig.offsetParent===null)return;
+  const W=fig.clientWidth,H=fig.clientHeight,rtl=lang==='fa',cols=5,cw=W/cols,nw=Math.min(170,cw-26),nh=56,rh=(H-20)/5;
+  const pos=d=>{const x=(rtl?cols-1-d.c:d.c)*cw+cw/2;return {x,y:18+d.r*rh+rh/2}};
+  const by=Object.fromEntries(SYS.map(d=>[d.id,d]));
+  const svg=d3.select('#syssvg');svg.selectAll('*').remove();
+  const heads=[['کاربر','People'],['نشانی‌ها','Addresses'],['دروازه سرور','Server gateway'],['سرویس‌ها','Services'],['داده و پیام','Data and mail']];
+  svg.append('g').selectAll('text').data(heads).join('text').attr('x',(d,i)=>(rtl?cols-1-i:i)*cw+cw/2).attr('y',12).attr('text-anchor','middle').attr('font-size',13).attr('fill','var(--mute)').text(d=>d[L()]);
+  const link=d3.linkHorizontal().x(p=>p[0]).y(p=>p[1]);
+  const lg=svg.append('g').attr('fill','none');
+  SYS_LINKS.forEach(([a,b,lab])=>{const A=pos(by[a]),B=pos(by[b]);const dir=(B.x>A.x?1:-1);
+    const s=[A.x+dir*nw/2,A.y],t=[B.x-dir*nw/2,B.y];
+    const on=sysSel===a||sysSel===b;
+    lg.append('path').attr('d',A.x===B.x?`M${A.x},${A.y+nh/2}L${B.x},${B.y-nh/2}`:link({source:s,target:t})).attr('stroke',on?'var(--band)':'var(--line)').attr('stroke-width',on?2.5:1.5);
+    if(lab){lg.append('text').attr('x',(s[0]+t[0])/2).attr('y',(s[1]+t[1])/2-5).attr('text-anchor','middle').attr('font-size',11).attr('fill','var(--mute)').attr('direction','ltr').text(lab)}});
+  const g=svg.append('g').selectAll('g').data(SYS).join('g').attr('class','node').attr('tabindex',0).attr('role','button')
+    .attr('aria-label',d=>d[lang]).attr('transform',d=>{const p=pos(d);return `translate(${p.x-nw/2},${p.y-nh/2})`})
+    .on('click',(e,d)=>{sysSel=d.id;drawSys();sysDetail()}).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sysSel=d.id;drawSys();sysDetail()}});
+  g.append('rect').attr('width',nw).attr('height',nh).attr('rx',10).attr('fill','var(--panel)').attr('stroke',d=>SYS_KIND[d.kind][2]).attr('stroke-width',d=>d.id===sysSel?3.5:2);
+  g.append('text').attr('x',nw/2).attr('y',23).attr('text-anchor','middle').attr('font-size',13.5).attr('font-weight',600).attr('fill','var(--ink)').text(d=>d[lang]);
+  g.append('text').attr('x',nw/2).attr('y',42).attr('text-anchor','middle').attr('font-size',11.5).attr('fill','var(--mute)').text(d=>lang==='fa'?d.sfa:d.sen);
+  d3.select('#syskey').selectAll('span').data(Object.values(SYS_KIND)).join('span').html(d=>`<i style="border-color:${d[2]}"></i>${d[L()]}`);
+}
+function sysDetail(){const d=SYS.find(x=>x.id===sysSel);
+  document.getElementById('sysdetail').innerHTML=`<p class="muted">${SYS_KIND[d.kind][L()]}</p><h2>${d[lang]}</h2><p>${lang==='fa'?d.dfa:d.den}</p>`;}
+
+/* Project path: two lanes side by side, in time order. st: done | now | next | later */
+const PATH=[
+ [0,'مرور مستندات تحویل و تصمیم‌های پایه','Handoff review and base decisions','۸ دسامبر','done'],
+ [0,'مایل‌استون ۱: اسکلت اولیه','Milestone 1: walking skeleton','۸ دسامبر','done'],
+ [1,'نقشه راه عمومی برای خانواده','Public roadmap for the family','۹ دسامبر','done'],
+ [0,'بازطراحی رابط کاربری با DS-01','UI redesign with DS-01','۸ و ۹ دسامبر','done'],
+ [1,'آماده‌سازی سرور: سرویس‌ها روی درایو E','Server preparation: services on drive E','۹ دسامبر','done'],
+ [0,'مایل‌استون ۲: پوسته مشترک (مرور مرورگر مانده)','Milestone 2: shared shell (browser walkthrough left)','۸ تا ۱۰ دسامبر','done'],
+ [1,'رکوردهای DNS برای ngfms و auth','DNS records for ngfms and auth','۱۰ دسامبر','done'],
+ [0,'گزارش روزانه: سه دور اصلاح','Daily report: three rounds of changes','۱۰ دسامبر','done'],
+ [0,'مایل‌استون ۳: دام (۵ از ۹ بخش)','Milestone 3: livestock (5 of 9 parts)','از ۱۰ دسامبر','now'],
+ [1,'گواهی SSL، حساب‌های خانواده، نصب با یک دستور SSH','SSL, family accounts, one-command SSH install','بعد از گزارش روزانه','next'],
+ [1,'تست خانواده روی سرور','Family testing on the server','بعد از SSL','later'],
+ [1,'نقشه راه و تازه‌ها داخل نرم‌افزار، مدیر کل و وضعیت سرور','In-app roadmap and news, super user, server status','بعد از staging، با تأیید شما','later'],
+ [0,'مایل‌استون‌های ۴ تا ۸: تولیدمثل، پرسنل، خوراک، فروش، گزارش','Milestones 4 to 8: breeding, staff, feed, sales, reports','بعد از دام','later'],
+ [0,'مایل‌استون ۹: انتقال داده‌های قدیمی','Milestone 9: legacy data migration','قبل از انتشار','later'],
+ [0,'مایل‌استون ۱۰: آزمون کاربر','Milestone 10: user acceptance test','پایان فاز ۱','later'],
+ [1,'انتشار اول روی سرور','Release 1 on the server','پایان فاز ۱','later'],
+];
+const PST={done:['انجام شد','Done','var(--s3)'],now:['در جریان','In progress','var(--s2)'],next:['قدم بعد','Next','#6fa8dc'],later:['بعداً','Later','var(--s0)']};
+function drawPath(){
+  const fig=document.getElementById('pathfig');if(!fig||fig.offsetParent===null)return;
+  const W=fig.clientWidth,rtl=lang==='fa',rowH=46,H=PATH.length*rowH+50,narrow=W<700;
+  const svg=d3.select('#pathsvg').attr('height',H);svg.selectAll('*').remove();
+  const laneX=narrow?[rtl?W-20:20,rtl?W-20:20]:(rtl?[W-24,W*0.5]:[24,W*0.5]);
+  const heads=[['ساخت نرم‌افزار','Building the software'],['سرور و تست خانواده','Server and family testing']];
+  if(!narrow)svg.selectAll('text.h').data(heads).join('text').attr('class','h').attr('x',(d,i)=>laneX[i]).attr('y',18).attr('text-anchor','start').attr('font-size',14).attr('font-weight',600).attr('fill','var(--ink)').text(d=>d[L()]);
+  const pts=PATH.map((d,i)=>({d,x:laneX[d[0]],y:44+i*rowH}));
+  [0,1].forEach(l=>{const p=pts.filter(q=>q.d[0]===l);for(let i=1;i<p.length;i++){svg.append('line').attr('x1',p[i-1].x).attr('y1',p[i-1].y).attr('x2',p[i].x).attr('y2',p[i].y).attr('stroke',p[i].d[4]==='done'?'var(--s3)':'var(--line)').attr('stroke-width',3).attr('stroke-dasharray',p[i].d[4]==='later'?'5 5':null)}});
+  const g=svg.append('g').selectAll('g').data(pts).join('g');
+  g.append('circle').attr('cx',p=>p.x).attr('cy',p=>p.y).attr('r',p=>p.d[4]==='now'?10:7).attr('fill',p=>PST[p.d[4]][2]).attr('stroke',p=>p.d[4]==='now'?'var(--band)':'var(--panel)').attr('stroke-width',3);
+  // Text sits on the outer side of each lane (inner side on narrow screens).
+  const side=()=>rtl?-1:1;
+  g.append('text').attr('x',p=>p.x+side(p)*16).attr('y',p=>p.y-3).attr('text-anchor',p=>(side(p)>0)===rtl?'end':'start')
+    .attr('font-size',narrow?12:14).attr('fill','var(--ink)').attr('font-weight',p=>p.d[4]==='now'?700:400).text(p=>lang==='fa'?p.d[1]:p.d[2]);
+  g.append('text').attr('x',p=>p.x+side(p)*16).attr('y',p=>p.y+15).attr('text-anchor',p=>(side(p)>0)===rtl?'end':'start')
+    .attr('font-size',12).attr('fill','var(--mute)').text(p=>`${lang==='fa'?p.d[3]:p.d[3].replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))} · ${PST[p.d[4]][L()]}`);
+  d3.select('#pathkey').selectAll('span').data(Object.values(PST)).join('span').html(d=>`<i style="background:${d[2]};border-color:${d[2]}"></i>${d[L()]}`);
+}
+
+/* Release phases, from the handoff product register (H04 to H09). */
+const PHASES=[
+ {fa:'انتشار ۱: ضروری (Essentials)',en:'Release 1: Essentials',now:1,tfa:'همین که الان می‌سازیم',ten:'What we are building now',
+  pfa:'۵۰ مورد ضروری در ۱۰ مایل‌استون، همراه با انتقال داده‌های قدیمی و آزمون کاربر.',pen:'The 50 required items across 10 milestones, with legacy data migration and user acceptance testing.',
+  ifa:['پوسته مشترک، اعضا، نقش‌ها، اعلان، گزارش روزانه','دام، تولیدمثل، دامپزشکی','پرسنل، حضور و غیاب، مرخصی','خوراک و موجودی یکپارچه','فروش یکپارچه با تأیید، شیر، مالی پایه','گزارش‌ها و نمودارها','انتقال داده قدیمی، UAT، انتشار'],
+  ien:['Shared shell, members, roles, notifications, daily report','Livestock, breeding, veterinary','Staff, attendance, leave','Feed and unified stock','Unified sales with approval, milk, basic finance','Reports and charts','Legacy migration, UAT, release']},
+ {fa:'انتشار ۲: عملیاتی (Operational)',en:'Release 2: Operational',tfa:'بعد از انتشار اول',ten:'After release 1',
+  pfa:'قابلیت‌هایی که روی داده انتشار اول ساخته می‌شوند.',pen:'Features built on top of release 1 data.',
+  ifa:['تصویر و فایل پرونده درمان (VET-003)','میز کار و داشبورد لجستیک (LOG-001)','محاسبه و پرداخت حقوق (PAY-001)','رتبه‌بندی مشتریان (RANK-001)','رتبه‌بندی ژنتیکی و عملکرد دام (RANK-002/003)','انتقال مزرعه بین شرکت‌ها'],
+  ien:['Treatment images and files (VET-003)','Logistics workspace and dashboard (LOG-001)','Payroll calculation and payment (PAY-001)','Customer ranking (RANK-001)','Genetic and performance animal ranking (RANK-002/003)','Farm transfer between companies']},
+ {fa:'انتشار ۳: پیشرفته (Advanced)',en:'Release 3: Advanced',tfa:'بعد از انتشار دوم',ten:'After release 2',
+  pfa:'قابلیت‌های بزرگ‌تر با اولویت بالا در مستندات.',pen:'Larger features marked high priority in the handoff.',
+  ifa:['حراج زنده ژنتیک (AUCT-001)','دسترسی امن به مدارک در تلگرام (TG-001، بررسی)'],
+  ien:['Live genetics auction (AUCT-001)','Secure document access on Telegram (TG-001, to review)']},
+ {fa:'آینده',en:'Future',tfa:'بعد از پیشرفته',ten:'After Advanced',
+  pfa:'ایده‌هایی که اولویت پایین‌تر دارند یا هنوز تصمیمشان باز است.',pen:'Lower priority ideas or ones still open.',
+  ifa:['پرتال مشتری (PORTAL-001)','سفارش مستقیم مشتری (COM-001)','ارسال و انتشار عکس مزرعه','ردیابی مسیر نگهبان و خریدار (BL-001)'],
+  ien:['Customer portal (PORTAL-001)','Direct customer orders (COM-001)','Farm photo upload and publishing','Guard and buyer route tracking (BL-001)']},
+];
+function phases(){
+  const wsN=ALL.filter(x=>stageOf(x.id)===2).length;
+  const box=d3.select('#phases');box.selectAll('*').remove();
+  PHASES.forEach((p,i)=>{const c=box.append('div').attr('class','phase'+(p.now?' now':''));
+    c.append('span').attr('class','badge').text(lang==='fa'?p.tfa:p.ten);
+    c.append('h3').text(p[lang]);
+    if(p.now){const bar=c.append('div').attr('class','pbar').attr('title',lang==='fa'?`${nf(wsN)} از ${nf(50)} مورد در اسکلت کارا`:`${wsN} of 50 items in walking skeleton`);
+      bar.append('span').style('width',(wsN/50*100)+'%').style('background','var(--s2)');
+      c.append('p').attr('class','muted').style('margin',0).text(lang==='fa'?`${nf(wsN)} از ${nf(50)} مورد در اسکلت کارا، ۰ در تولید`:`${wsN} of 50 items in walking skeleton, 0 in production`);}
+    c.append('p').style('margin',0).text(lang==='fa'?p.pfa:p.pen);
+    c.append('ul').selectAll('li').data(lang==='fa'?p.ifa:p.ien).join('li').html(d=>d.replace(/\(([A-Z][A-Z0-9\-\/]+)([^)]*)\)/g,'(<span class="code" style="white-space:nowrap">$1</span>$2)'));});
+  box.append('p').attr('class','muted').style('grid-column','1/-1').text(lang==='fa'?'کارهای خارج از این فازها (لایسنس، بات، حالت تاریک، رابط انگلیسی و…) با زمان توافق‌شده در جدول «کارهای خارج از ۵۰ مورد» صفحه نقشه راه آمده‌اند.':'Work outside these phases (licensing, bot, dark mode, English UI…) is in the «work outside the 50 items» table on the roadmap page, with its agreed time.');
+}
+const roSys=new ResizeObserver(()=>{if(page==='system')drawSys();if(page==='path')drawPath()});
+['sysfig','pathfig'].forEach(id=>roSys.observe(document.getElementById(id)));
+
 const SAMPLE={fa:'داده نمونه',en:'Sample data'};
 function vizCards(){
   const box=d3.select('#viz');
@@ -314,6 +494,12 @@ const T={
  xSub:['هیچ کاری بدون تصمیم شما کنار گذاشته نمی‌شود. هر مورد اینجا با زمان توافق‌شده‌اش دیده می‌شود.','Nothing is dropped without your decision. Each item shows here with its agreed time.'],
  vTitle:['نمودارهای D3 نرم‌افزار: هر کدام چه نشان می‌دهد','The software\'s D3 charts: what each one shows'],
  vSub:['پیش‌نمایش کوچک هر نمودار با داده نمونه. نسخه واقعی در مایل‌استون نوشته‌شده، با داده خود مزرعه ساخته می‌شود.','A small preview of each chart with sample data. The real one is built in its milestone, on the farm\'s own data.'],
+ sysTitle:['ساختار نرم‌افزار و دامنه‌ها','Software and domain structure'],
+ sysSub:['از کاربر تا داده: هر جعبه یک بخش است. روی هر جعبه بزنید تا کاربردش را ببینید.','From user to data: each box is one part. Tap a box to see what it is for.'],
+ pathTitle:['مسیر انجام پروژه','The project path'],
+ pathSub:['دو مسیر کنار هم: ساخت نرم‌افزار و راه‌اندازی روی سرور برای تست خانواده. رنگ هر نقطه وضعیت آن را نشان می‌دهد.','Two lanes side by side: building the software and setting up the server for family testing. Each dot\'s colour shows its state.'],
+ phTitle:['فازهای انتشار (release)','Release phases'],
+ phSub:['انتشار اول همان ۵۰ مورد ضروری است. بقیه قابلیت‌ها طبق تصمیم‌های مستندات تحویل در انتشارهای بعدی می‌آیند.','Release 1 is the 50 required items. Other features follow in later releases, as decided in the handoff.'],
  foot:['وضعیت تا ۱۰ دسامبر ۲۰۲۶، از docs/milestones/ROADMAP.md و جدول ۵۰ مورد ضروری H04.','Status as of 10 December 2026, from docs/milestones/ROADMAP.md and the H04 table of 50 required items.'],
 };
 const L=()=>lang==='fa'?0:1;
@@ -337,7 +523,7 @@ function texts(){
     .attr('aria-pressed',d=>d===filt).text(d=>d===0?(lang==='fa'?'همه':'All'):(lang==='fa'?'مایل‌استون '+nf(d):'Milestone '+d))
     .on('click',(e,d)=>{filt=d;texts()});
   d3.select('#chips').selectAll('button').filter(d=>d===1).remove();
-  waffle();detail();draw();tests();extras();vizCards();
+  waffle();detail();draw();tests();extras();vizCards();tabs();showPage(page);sysDetail();
 }
 
 function detail(){
