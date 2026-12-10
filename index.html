@@ -8,7 +8,7 @@
 <style>
 /*
 VOICE: calm field report for a family farm's software, clear and exact.
-IDEA: a country road through ten stations; the truck has passed two.
+IDEA: a country road through ten stations; the truck is at station three.
 PICTURE: D3 road with donut stations (stage mix per milestone), then a 50-item waffle.
 COLOUR and TYPE: deep field green ground band, wheat accent, white panels; Tahoma for Persian, Red Hat Display for English.
 LAYOUT: band with title + KPIs, road figure full width, detail panel beside steps list, waffle grid below.
@@ -85,7 +85,7 @@ ol.steps li{padding:6px 0}
   <div class="wrap">
     <div class="head">
       <div>
-        <h1 data-t="title">نقشه راه NGFMS: مایل‌استون ۲ ساخته شد، آزمون Mac مانده است</h1>
+        <h1 data-t="title">نقشه راه NGFMS: مایل‌استون ۳ (دام) شروع شد</h1>
         <p class="sub" data-t="sub">همه بخش‌های پوسته مشترک ساخته شده، از جمله چک‌لیست و گزارش روزانه. قدم بعد: آزمون روی Mac و بعد مایل‌استون ۳ یعنی دام.</p>
       </div>
       <button class="lang" id="lang" type="button">English</button>
@@ -138,16 +138,16 @@ ol.steps li{padding:6px 0}
 {
 const STAGES=[{fa:'شروع نشده',en:'Not started',c:'var(--s0)'},{fa:'نمونه اولیه',en:'Prototype',c:'var(--s1)'},{fa:'اسکلت کارا',en:'Walking skeleton',c:'var(--s2)'},{fa:'آماده تولید',en:'Production',c:'var(--s3)'},{fa:'تأیید کاربر',en:'UAT',c:'var(--s4)'}];
 const range=(p,a,b)=>d3.range(a,b+1).map(i=>`${p}-${String(i).padStart(3,'0')}`);
-const WS=new Set(['CUR-INV-001','CUR-INV-002','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001','NFR-UX-001','NFR-DUP-001','CUR-ORG-001','CUR-ORG-002','CUR-ORG-003','CUR-SET-001','CUR-SET-002','CUR-SCH-001','REP-AUTH-001','REP-NOT-001','CUR-OPS-001','CUR-OPS-002']);
+const WS=new Set(['CUR-INV-001','CUR-INV-002','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001','NFR-UX-001','NFR-DUP-001','CUR-ORG-001','CUR-ORG-002','CUR-ORG-003','CUR-SET-001','CUR-SET-002','CUR-SCH-001','REP-AUTH-001','REP-NOT-001','CUR-OPS-001','CUR-OPS-002','CUR-LIV-001']);
 const M=[
  {n:1,fa:'اسکلت اولیه',en:'Walking skeleton',state:'done',items:[],touch:['CUR-INV-001','CUR-INV-002','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001'],
   dfa:'زیرساخت، ورود، مجوزها، شمارش و تعدیل موجودی، دفتر موجودی و audit.',den:'Infrastructure, sign-in, permissions, stock count and adjustment, ledger and audit.',
   parts:[['زیرساخت Mongo و Keycloak','Mongo and Keycloak infrastructure',1],['ورود و مجوزها','Sign-in and permissions',1],['شمارش و تعدیل موجودی','Stock count and adjustment',1],['دفتر موجودی','Stock ledger',1],['سابقه تغییرات (audit)','Audit trail',1],['آزمون Mongo و مرور در مرورگر روی Mac','Mongo test and browser walkthrough on the Mac',1]]},
  {n:2,fa:'پوسته و زیرساخت مشترک',en:'Shared shell and platform',state:'now',items:[...range('CUR-ORG',1,3),...range('CUR-OPS',1,2),...range('CUR-SET',1,2),'CUR-SCH-001','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001','NFR-UX-001','NFR-DUP-001','REP-AUTH-001','REP-NOT-001'],
-  dfa:'همه بخش‌ها ساخته شده، از جمله چک‌لیست و گزارش روزانه؛ فقط آزمون Mongo و مرور کامل روی Mac مانده است.',den:'Every part is built, including the daily checklist and report; only the Mongo test and full walkthrough on the Mac remain.',
-  parts:[['ساختار شرکت، مزرعه و جایگاه','Company, farm and place structure',1],['تنظیمات','Settings',1],['زمان‌بندی کارهای دوره‌ای','Recurring work schedule',1],['سابقه تغییرات کامل (audit) با زنجیره hash','Full audit with hash chain',1],['احراز هویت و اعضا','Authentication and members',1],['اعلان‌ها','Notifications',1],['شش نیاز غیرکارکردی پایه (NFR)','6 base NFRs',1],['بازطراحی ظاهر با DS-01','UI redesign on DS-01',1],['نقش‌ها و ویرایشگر دسترسی','Roles and access editor',1],['پروفایل و دستگاه‌های من','Profile and my devices',1],['گروه‌بندی تنظیمات، واحدها، کالاها و مواد اولیه','Settings groups, units, items and feed materials',1],['چک‌لیست روزانه و گزارش وضعیت روزانه (CUR-OPS-001..002)','Daily checklist and daily status report (CUR-OPS-001..002)',1],['آزمون Mongo و مرور کامل روی Mac','Mongo test and full walkthrough on the Mac',0]]},
- {n:3,fa:'دام',en:'Livestock core',items:[...range('CUR-LIV',1,7),'CUR-BAT-001','CUR-BREED-001'],dfa:'برنامه ۹ بخشی پیشنهاد شده و منتظر تأیید شروع است.',den:'A 9-part plan is proposed and waiting for the go.',
-  parts:[['ثبت دام و شناسه: پلاک، تاریخچه پلاک، شناسه مرجع','Animal record and identity: tags, tag history, reference id',0],['فهرست، جستجوی پلاک و پیشرفته، خروجی Excel','List, tag and advanced search, Excel export',0],['پروفایل دام و ویرایش با سابقه تغییرات','Animal profile and edits with history',0],['ورود گروهی از Excel با بازبینی','Bulk import from Excel with review',0],['جایگاه فعلی و جابجایی بین سالن‌ها','Current place and moves between salons',0],['وزن‌کشی و نمودار رشد (CUR-LIV-006)','Weighing and growth chart (CUR-LIV-006)',0],['خروج دام: فروش، تلف، کشتار','Animal exit: sale, death, slaughter',0],['عملیات گروهی (CUR-BAT-001)','Batch work (CUR-BAT-001)',0],['گروه‌های پرورشی و نژاد (CUR-BREED-001)','Breeding groups and breeds (CUR-BREED-001)',0],['آمار دام هر سالن در گزارش روزانه (از CUR-OPS)','Animal counts per salon in the daily report (from CUR-OPS)',0],['مجوزهای دام در نقش‌ها','Livestock permissions in roles',0],['نمودار نمای کلی مزرعه‌ها (V1)','Farm overview chart (V1)',0]]},
+  dfa:'همه بخش‌ها ساخته شده و آزمون Mongo روی Mac قبول شد (۱۵ از ۱۵)؛ فقط مرور صفحه‌ها در مرورگر مانده است. سه اصلاح گزارش روزانه هم منتظر تصمیم زمان است.',den:'Every part is built and the Mongo test passed on the Mac (15/15); only the browser walkthrough remains. Three daily report changes wait for your timing decision.',
+  parts:[['ساختار شرکت، مزرعه و جایگاه','Company, farm and place structure',1],['تنظیمات','Settings',1],['زمان‌بندی کارهای دوره‌ای','Recurring work schedule',1],['سابقه تغییرات کامل (audit) با زنجیره hash','Full audit with hash chain',1],['احراز هویت و اعضا','Authentication and members',1],['اعلان‌ها','Notifications',1],['شش نیاز غیرکارکردی پایه (NFR)','6 base NFRs',1],['بازطراحی ظاهر با DS-01','UI redesign on DS-01',1],['نقش‌ها و ویرایشگر دسترسی','Roles and access editor',1],['پروفایل و دستگاه‌های من','Profile and my devices',1],['گروه‌بندی تنظیمات، واحدها، کالاها و مواد اولیه','Settings groups, units, items and feed materials',1],['چک‌لیست روزانه و گزارش وضعیت روزانه (CUR-OPS-001..002)','Daily checklist and daily status report (CUR-OPS-001..002)',1],['آزمون Mongo روی Mac (۱۵ از ۱۵ قبول)','Mongo test on the Mac (15/15 passed)',1],['مرور کامل صفحه‌ها در مرورگر روی Mac','Full browser walkthrough on the Mac',0],['گزارش روزانه: مجوز اصلاح روزهای قبل، نمای مرور مدیریت، فرم ویزاردی','Daily report: permission for past-day edits, management review view, wizard form',0]]},
+ {n:3,fa:'دام',en:'Livestock core',state:'now',items:[...range('CUR-LIV',1,7),'CUR-BAT-001','CUR-BREED-001'],dfa:'شروع شد (۱۰ دسامبر). بخش ۱، ثبت دام و شناسه، ساخته شد؛ بعدی فهرست و جستجوی پیشرفته است.',den:'Started (10 Dec). Part 1, animal record and identity, is built; next is the list and advanced search.',
+  parts:[['ثبت دام و شناسه: پلاک، تاریخچه پلاک، شناسه مرجع','Animal record and identity: tags, tag history, reference id',1],['فهرست، جستجوی پلاک و پیشرفته، خروجی Excel','List, tag and advanced search, Excel export',0],['پروفایل دام و ویرایش با سابقه تغییرات','Animal profile and edits with history',0],['ورود گروهی از Excel با بازبینی','Bulk import from Excel with review',0],['جایگاه فعلی و جابجایی بین سالن‌ها','Current place and moves between salons',0],['وزن‌کشی و نمودار رشد (CUR-LIV-006)','Weighing and growth chart (CUR-LIV-006)',0],['خروج دام: فروش، تلف، کشتار','Animal exit: sale, death, slaughter',0],['عملیات گروهی (CUR-BAT-001)','Batch work (CUR-BAT-001)',0],['گروه‌های پرورشی و نژاد (CUR-BREED-001)','Breeding groups and breeds (CUR-BREED-001)',0],['آمار دام هر سالن در گزارش روزانه (از CUR-OPS)','Animal counts per salon in the daily report (from CUR-OPS)',0],['مجوزهای دام در نقش‌ها و نقش «دامدار»','Livestock permissions in roles and the herd keeper role',1],['آمار زایش، تلف و خروج روز در گزارش روزانه، خودکار و بدون ورود دوباره','The day’s births, deaths and exits in the daily report, automatic with no double entry',0],['نمودار نمای کلی مزرعه‌ها (V1)','Farm overview chart (V1)',0]]},
  {n:4,fa:'تولیدمثل و دامپزشکی',en:'Reproduction and veterinary',items:[...range('CUR-REP',1,5),...range('CUR-VET',1,2)],dfa:'رویدادهای تولیدمثل و ثبت‌های دامپزشکی.',den:'Reproduction events and veterinary records.',
   parts:[['تولیدمثل (CUR-REP-001..005)','Reproduction (CUR-REP-001..005)',0],['دامپزشکی (CUR-VET-001..002)','Veterinary (CUR-VET-001..002)',0],['شجره روی محور زمان (V3)','Pedigree on a time axis (V3)',0],['ماتریس خویشاوندی گله (V4)','Herd kinship matrix (V4)',0]]},
  {n:5,fa:'پرسنل و حضور و غیاب',en:'Personnel and attendance',items:range('CUR-WORK',1,2),dfa:'حضور و غیاب و مرخصی با تأیید مدیر؛ GPS اختیاری.',den:'Attendance and leave with manager approval; GPS optional.',
@@ -164,15 +164,16 @@ const M=[
   parts:[['آزمون پذیرش کاربر','User acceptance testing',0],['انتشار روی سرور','Release on the server',0]]},
 ];
 const STEPS=[
- ['اجرای seed، build و test:mongo و مرور کامل روی Mac','Run seed, build, test:mongo and the full walkthrough on the Mac','you'],
- ['مرور نقش‌ها، ویرایشگر دسترسی، کالاها و گزارش روزانه','Review roles, the access editor, items and the daily report','you'],
- ['تأیید شروع مایل‌استون ۳ (کارت تصمیم باز است)','Give the go for milestone 3 (decision card is open)','you'],
- ['رفع هر اشکالی که در آزمون Mac پیدا شود','Fix anything the Mac test finds','me'],
+ ['مرور صفحه‌ها در مرورگر روی Mac (مایل‌استون ۲) و صفحه تازه دام‌ها','Browser walkthrough on the Mac (milestone 2) and the new animals page','you'],
+ ['تصمیم زمان سه اصلاح گزارش روزانه (کارت باز است)','Decide when to do the three daily report changes (card is open)','you'],
+ ['مایل‌استون ۳، بخش ۲: فهرست، جستجوی پیشرفته و خروجی Excel','Milestone 3, part 2: list, advanced search and Excel export','me'],
+ ['رفع هر اشکالی که در مرور Mac پیدا شود','Fix anything the Mac walkthrough finds','me'],
  ['ادامه staging روی avingen.ir بعد از جواب پشتیبانی سرور (DNS)','Continue staging on avingen.ir once server support answers (DNS)','both'],
- ['مایل‌استون ۳: دام، ۹ بخش','Milestone 3: livestock, 9 parts','me'],
+ ['مایل‌استون ۳، بخش‌های ۳ تا ۹','Milestone 3, parts 3 to 9','me'],
  ['بعد از staging و با تأیید شما: مدیر کل پلتفرم و صفحه وضعیت سرور','After staging, on your go: platform super user and server status page','me'],
 ];
 const EXTRAS=[
+ ['گزارش روزانه: مجوز اصلاح روزهای قبل، نمای مرور مدیریت، فرم ویزاردی','Daily report: past-day edit permission, management review view, wizard form','منتظر تصمیم زمان (کارت باز است)','Waiting for your timing decision (card is open)','wait'],
  ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','منتظر جواب پشتیبانی سرور (DNS)','Waiting for server support (DNS)','doing'],
  ['مدیر کل پلتفرم (super user)','Platform super user','بعد از staging، با تأیید شما','After staging, on your go','wait'],
  ['صفحه وضعیت سرور: RAM، CPU، فضای درایو E، سرویس‌ها، هشدار','Server status page: RAM, CPU, drive E space, services, alerts','همراه مدیر کل پلتفرم (BL-007)','With the platform super user (BL-007)','wait'],
@@ -272,12 +273,12 @@ function drawViz(svgEl,kind){
 const ALL=M.flatMap(m=>m.items.map(id=>({id,m:m.n})));
 const stageOf=id=>WS.has(id)?2:0;
 const prepared=new Set(['CUR-INV-001','CUR-INV-002']);
-let lang='fa',sel=2,filt=0;
+let lang='fa',sel=3,filt=0;
 try{lang=localStorage.getItem('ngfms-road-lang')||'fa'}catch(e){}
 const h=location.hash.match(/^#m(\d+)$/);if(h&&+h[1]>=1&&+h[1]<=10)sel=+h[1];
 const T={
- title:['نقشه راه NGFMS: مایل‌استون ۲ ساخته شد، آزمون Mac مانده است','NGFMS roadmap: milestone 2 is built, the Mac test remains'],
- sub:['همه بخش‌های پوسته مشترک ساخته شده، از جمله چک‌لیست و گزارش روزانه. قدم بعد: آزمون روی Mac و بعد مایل‌استون ۳ یعنی دام.','Every part of the shared shell is built, including the daily checklist and report. Next: the Mac test, then milestone 3, livestock.'],
+ title:['نقشه راه NGFMS: مایل‌استون ۳ (دام) شروع شد','NGFMS roadmap: milestone 3 (livestock) has started'],
+ sub:['بخش ۱ دام، یعنی ثبت دام با پلاک و شناسه مرجع، ساخته شد. آزمون Mongo مایل‌استون ۲ روی Mac قبول شد و فقط مرور در مرورگر مانده است.','Livestock part 1, animal record with tags and reference id, is built. The milestone 2 Mongo test passed on the Mac; only the browser walkthrough remains.'],
  hint:['روی هر ایستگاه کلیک کنید تا بخش‌ها و کارهای بعدی آن را ببینید.','Click a station to see its parts and what comes next.'],
  nextTitle:['قدم‌های بعدی به ترتیب','Next steps, in order'],
  nextSub:['برچسب کنار هر قدم می‌گوید چه کسی آن را انجام می‌دهد.','The tag beside each step says who does it.'],
@@ -302,7 +303,7 @@ function texts(){
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t][L()]});
   document.getElementById('lang').textContent=lang==='fa'?'English':'فارسی';
   const wsN=ALL.filter(x=>stageOf(x.id)===2).length;
-  const K=[[nf(2)+' / '+nf(10),'مایل‌استون در جریان','Milestone in progress',1],[nf(0)+' / '+nf(50),'مورد در مرحله تولید','Items in production'],[nf(wsN)+' / '+nf(50),'مورد در مرحله اسکلت کارا','Items in walking skeleton',1],[nf(50-wsN),'مورد هنوز شروع نشده','Items not started yet']];
+  const K=[[nf(3)+' / '+nf(10),'مایل‌استون در جریان','Milestone in progress',1],[nf(0)+' / '+nf(50),'مورد در مرحله تولید','Items in production'],[nf(wsN)+' / '+nf(50),'مورد در مرحله اسکلت کارا','Items in walking skeleton',1],[nf(50-wsN),'مورد هنوز شروع نشده','Items not started yet']];
   d3.select('#kpis').selectAll('div').data(K).join('div').attr('class',d=>'kpi'+(d[3]?' hi':'')).html(d=>`<b>${d[0]}</b><span>${lang==='fa'?d[1]:d[2]}</span>`);
   d3.select('#legend').selectAll('span').data(STAGES).join('span').html(d=>`<i style="background:${d.c}"></i>${d[lang]}`);
   d3.select('#steps').selectAll('li').data(STEPS).join('li').html(d=>{const w={you:['شما','You'],me:['Claude','Claude'],both:['هر دو','Both']}[d[2]];return `${lang==='fa'?d[0]:d[1]}<span class="who${d[2]==='me'?' me':''}">${w[L()]}</span>`});
@@ -375,7 +376,7 @@ function draw(){
     .text(d=>narrow||W>980?d[lang]:(d[lang].length>16?d[lang].slice(0,15)+'…':d[lang]));
   if(narrow){st.select('text.lbl').each(function(d,i){const right=pts[i][0]>=W/2;const t=d3.select(this);
       if(right){t.attr('x',-(R+14)).attr('text-anchor',rtl?'start':'end')}else{t.attr('x',R+14).attr('text-anchor',rtl?'end':'start')}})}
-  const truck=pts[1],right=truck[0]>=W/2;
+  const truck=pts[2],right=truck[0]>=W/2;
   svg.append('text').attr('x',narrow?truck[0]+(right?-(R+14):R+14):truck[0]).attr('y',narrow?truck[1]+24:truck[1]+R+46)
     .attr('text-anchor',narrow?(right?'end':'start'):'middle').attr('direction','ltr')
     .attr('font-size',12).attr('fill','var(--mute)').text(lang==='fa'?'اینجا هستیم':'We are here');
