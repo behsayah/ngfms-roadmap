@@ -217,11 +217,10 @@ const STEPS=[
  ['مرور سه اصلاح گزارش روزانه: ویزارد، «مرور گزارش‌ها» و مجوز اصلاح','Review the three daily report changes: wizard, overview and correction permission','you'],
  ['رفع هر اشکالی که در مرور Mac پیدا شود','Fix anything the Mac walkthrough finds','me'],
  ['staging: گواهی SSL و حساب‌های خانواده (DNS آماده است)','Staging: SSL certificate and family accounts (DNS is ready)','both'],
- ['دو کار گزارش روزانه و جدول مرجع مثل FMS قدیمی','The two daily report items and the old-FMS reference table','me'],
- ['بسته پشتیبانی beta، اگر تأیید کنید','The beta support pack, if you approve','me'],
+ ['بسته beta، قدم ۳ و ۴: تیکت پشتیبانی، تازه‌های نسخه و وضعیت سرور','Beta pack steps 3 and 4: support tickets, release notes and server status','me'],
+ ['دسترسی در سطح سالن برای دام و گزارش روزانه','Salon-level permissions for livestock and the daily report','me'],
  ['مایل‌استون ۳، بخش ۶: وزن‌کشی و نمودار رشد','Milestone 3, part 6: weighing and the growth chart','me'],
  ['مایل‌استون ۳، بخش‌های ۷ تا ۹','Milestone 3, parts 7 to 9','me'],
- ['بعد از staging و با تأیید شما: مدیر کل پلتفرم و صفحه وضعیت سرور','After staging, on your go: platform super user and server status page','me'],
 ];
 /* Built but not yet tested by the PO (PO rule 2026-12-10): leaves only on his word. [fa, en, built, commit] */
 const TESTS=[
@@ -241,6 +240,8 @@ const TESTS=[
  ['دام، بخش ۵: سالن فعلی و جابجایی با سابقه','Livestock part 5: current salon and moves with history','۱۰ دسامبر','fb3a6fa'],
  ['گزارش روزانه: انتخاب هر روز گذشته، دکمه‌های ثابت، برگه به شکل FMS قدیم با بخش‌های چک‌لیست','Daily report: any past day, fixed controls, old-FMS-style sheet with checklist sections','۱۱ دسامبر','b0f83fa'],
  ['بسته beta، قدم ۱: مدیر پلتفرم، توافقنامه اولین ورود، ثبت خودکار خطا','Beta pack step 1: platform admin, first-login agreement, automatic error log','۱۱ دسامبر','9e97c9a'],
+ ['بسته beta، قدم ۲: بازخورد کنار هر پنل با عکس، وضعیت و پاسخ','Beta pack step 2: feedback beside each panel with pictures, status and replies','۱۱ دسامبر','a0a5284'],
+ ['seed دوباره بعد از اصلاح تکراری بودن دسترسی','Seed again after the duplicate-grant fix','۱۱ دسامبر','4340388'],
 ];
 function tests(){
   const h=lang==='fa'?['بخش','ساخته شده','commit']:['Part','Built','Commit'];
@@ -250,7 +251,8 @@ const EXTRAS=[
  ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','نصب، SSL، حساب‌ها، deploy با یک فرمان و پشتیبان‌گیری انجام شد (۱۱ دسامبر)','Install, SSL, accounts, one-command deploy and backups done (11 Dec)','done'],
  ['نقشه راه و تازه‌ها داخل خود نرم‌افزار: مدیر سایت همه را می‌بیند، مدیران شرکت‌ها کارهای در دست و تازه منتشرشده را؛ هر انتشار تازه به مدیران شرکت‌ها اعلان می‌شود (BL-008)','Roadmap and news inside the app: site admins see all, company managers see work in progress and new releases; each release notifies company managers (BL-008)','بعد از staging، با تأیید شما','After staging, on your go','wait'],
  ['آستانه‌های قابل تنظیم گزارش روزانه برای هر شرکت (BL-009)','Editable daily report thresholds per company (BL-009)','مایل‌استون ۸ (تصمیم شما)','Milestone 8 (your decision)','later'],
- ['بسته پشتیبانی نسخه beta: مدیر کل پلتفرم، ثبت خودکار خطا، بازخورد کنار هر پنل با عکس و وضعیت، تیکت پشتیبانی، تازه‌های نسخه','Beta support pack: platform super user, automatic error log, feedback beside each panel with images and status, support tickets, release notes','در حال ساخت؛ بعد از آن بخش ۶ دام (تصمیم شما، ۱۱ دسامبر)','Being built now; livestock part 6 follows (your decision, 11 Dec)','doing'],
+ ['بسته پشتیبانی نسخه beta: مدیر کل پلتفرم، ثبت خودکار خطا، بازخورد کنار هر پنل با عکس و وضعیت، تیکت پشتیبانی، تازه‌های نسخه','Beta support pack: platform super user, automatic error log, feedback beside each panel with images and status, support tickets, release notes','قدم ۱ و ۲ ساخته شد (9e97c9a، a0a5284)؛ قدم ۳ تیکت در حال ساخت؛ بعد دسترسی سالن و بخش ۶ دام','Steps 1 and 2 built (9e97c9a, a0a5284); step 3 tickets in progress; then salon permissions and livestock part 6','doing'],
+ ['دسترسی در سطح سالن (مثلا دامدار فقط سالن ۲ و ۳) برای دام و گزارش روزانه','Salon-level permissions (e.g. a keeper sees only salons 2 and 3) for livestock and the daily report','بعد از بسته beta، قبل از بخش ۶ دام (تصمیم شما، ۱۱ دسامبر)','After the beta pack, before livestock part 6 (your decision, 11 Dec)','wait'],
  ['گزارش روزانه: انتخاب هر تاریخ گذشته در «مرور گزارش‌ها»، ثابت ماندن دکمه‌ها، جدول مرجع دقیقاً مثل FMS قدیمی','Daily report: pick any past date in the overview, buttons that stay put, reference table exactly like the old FMS','ساخته شد (b0f83fa)؛ منتظر تست شما','Built (b0f83fa); waiting for your test','done'],
  ['توافقنامه استفاده در اولین ورود (clickwrap): نسخه‌دار، قابل ویرایش توسط مدیر سیستم، پذیرش دوباره با نسخه تازه، ثبت کاربر، زمان، IP و نسخه به عنوان مدرک','Usage agreement on first login (clickwrap): versioned, editable by system admins, re-accept on a new version, logs user, time, IP and version as evidence','ساخته شد داخل بسته beta (9e97c9a، تصمیم شما ۱۱ دسامبر)؛ منتظر تست شما','Built inside the beta pack (9e97c9a, your decision 11 Dec); waiting for your test','done'],
  ['یادآوری گزارش ثبت‌نشده دیروز به مسئولان ثبت و مدیران','Reminder for a missing report to recorders and managers','مایل‌استون ۸ (تصمیم شما)','Milestone 8 (your decision)','later'],
