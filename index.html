@@ -65,7 +65,7 @@ ol.steps li{padding:6px 0}
 .extras th,.extras td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .extras th{font-size:13px;color:var(--mute);font-weight:600}
 .st{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.st.doing{background:var(--s2);color:#1b2a21}.st.wait{background:var(--s1);color:#1b2a21}.st.later{background:var(--s0);color:var(--ink)}
+.st.doing{background:var(--s2);color:#1b2a21}.st.wait{background:var(--s1);color:#1b2a21}.st.later{background:var(--s0);color:var(--ink)}.st.done{background:var(--s3,#2f7d4f);color:#fff}
 .viz{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:14px}
 .vcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
 .vcard h3{margin:0 0 2px;font-size:17px}
@@ -239,17 +239,18 @@ const TESTS=[
  ['دام، بخش ۳: پروفایل دام، ویرایش با سابقه، خانواده','Livestock part 3: profile, edits with history, family','۱۰ دسامبر','d5052f9'],
  ['دام، بخش ۴: ورود گروهی از Excel با بازبینی','Livestock part 4: bulk Excel import with review','۱۰ دسامبر','ca5e19d'],
  ['دام، بخش ۵: سالن فعلی و جابجایی با سابقه','Livestock part 5: current salon and moves with history','۱۰ دسامبر','fb3a6fa'],
+ ['گزارش روزانه: انتخاب هر روز گذشته، دکمه‌های ثابت، برگه به شکل FMS قدیم با بخش‌های چک‌لیست','Daily report: any past day, fixed controls, old-FMS-style sheet with checklist sections','۱۱ دسامبر','b0f83fa'],
 ];
 function tests(){
   const h=lang==='fa'?['بخش','ساخته شده','commit']:['Part','Built','Commit'];
   document.getElementById('tests').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${TESTS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[2].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('دسامبر','Dec')}</td><td dir="ltr">${e[3]}</td></tr>`).join('')}</tbody>`;
 }
 const EXTRAS=[
- ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','DNS آماده شد (۱۰ دسامبر)؛ SSL و حساب‌ها بعد از گزارش روزانه','DNS ready (10 Dec); SSL and accounts after the daily report work','doing'],
+ ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','نصب، SSL، حساب‌ها، deploy با یک فرمان و پشتیبان‌گیری انجام شد (۱۱ دسامبر)','Install, SSL, accounts, one-command deploy and backups done (11 Dec)','done'],
  ['نقشه راه و تازه‌ها داخل خود نرم‌افزار: مدیر سایت همه را می‌بیند، مدیران شرکت‌ها کارهای در دست و تازه منتشرشده را؛ هر انتشار تازه به مدیران شرکت‌ها اعلان می‌شود (BL-008)','Roadmap and news inside the app: site admins see all, company managers see work in progress and new releases; each release notifies company managers (BL-008)','بعد از staging، با تأیید شما','After staging, on your go','wait'],
  ['آستانه‌های قابل تنظیم گزارش روزانه برای هر شرکت (BL-009)','Editable daily report thresholds per company (BL-009)','مایل‌استون ۸ (تصمیم شما)','Milestone 8 (your decision)','later'],
- ['بسته پشتیبانی نسخه beta (پیشنهاد): مدیر کل پلتفرم، ثبت خودکار خطا، بازخورد کنار هر پنل با عکس و وضعیت، تیکت پشتیبانی، تازه‌های نسخه','Beta support pack (proposed): platform super user, automatic error log, feedback beside each panel with images and status, support tickets, release notes','پیشنهاد: بلافاصله بعد از نصب روی سرور و قبل از بخش ۶ دام؛ منتظر تصمیم شما','Proposed: right after the server install, before livestock part 6; waiting for your decision','wait'],
- ['گزارش روزانه: انتخاب هر تاریخ گذشته در «مرور گزارش‌ها»، ثابت ماندن دکمه‌ها، جدول مرجع دقیقاً مثل FMS قدیمی','Daily report: pick any past date in the overview, buttons that stay put, reference table exactly like the old FMS','بعد از کار سرور (تصمیم شما، ۱۱ دسامبر)','After the server work (your decision, 11 Dec)','wait'],
+ ['بسته پشتیبانی نسخه beta: مدیر کل پلتفرم، ثبت خودکار خطا، بازخورد کنار هر پنل با عکس و وضعیت، تیکت پشتیبانی، تازه‌های نسخه','Beta support pack: platform super user, automatic error log, feedback beside each panel with images and status, support tickets, release notes','در حال ساخت؛ بعد از آن بخش ۶ دام (تصمیم شما، ۱۱ دسامبر)','Being built now; livestock part 6 follows (your decision, 11 Dec)','doing'],
+ ['گزارش روزانه: انتخاب هر تاریخ گذشته در «مرور گزارش‌ها»، ثابت ماندن دکمه‌ها، جدول مرجع دقیقاً مثل FMS قدیمی','Daily report: pick any past date in the overview, buttons that stay put, reference table exactly like the old FMS','ساخته شد (b0f83fa)؛ منتظر تست شما','Built (b0f83fa); waiting for your test','done'],
  ['یادآوری گزارش ثبت‌نشده دیروز به مسئولان ثبت و مدیران','Reminder for a missing report to recorders and managers','مایل‌استون ۸ (تصمیم شما)','Milestone 8 (your decision)','later'],
  ['مدیر کل پلتفرم (super user)','Platform super user','داخل بسته پشتیبانی beta','Inside the beta support pack','wait'],
  ['صفحه وضعیت سرور: RAM، CPU، فضای درایو E، سرویس‌ها، هشدار','Server status page: RAM, CPU, drive E space, services, alerts','همراه مدیر کل پلتفرم (BL-007)','With the platform super user (BL-007)','wait'],
@@ -276,7 +277,7 @@ const VIZ=[
 ];
 function extras(){
   const h=lang==='fa'?['کار','زمان','وضعیت']:['Work','When','State'];
-  const st={doing:['در جریان','In progress'],wait:['منتظر تأیید یا ورودی','Waiting for a go or input'],later:['بعداً','Later']};
+  const st={done:['انجام شد','Done'],doing:['در جریان','In progress'],wait:['منتظر تأیید یا ورودی','Waiting for a go or input'],later:['بعداً','Later']};
   document.getElementById('extras').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${EXTRAS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[3]}</td><td><span class="st ${e[4]}">${st[e[4]][L()]}</span></td></tr>`).join('')}</tbody>`;
 }
 /* ===== Pages (PO 2026-12-10): roadmap, software structure, project path, release phases ===== */
