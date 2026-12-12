@@ -220,15 +220,13 @@ const M=[
 const STEPS=[
  ['تست بخش‌های ساخته‌شده روی Mac و مرور صفحه‌ها در مرورگر (فهرست «منتظر تست شما»)','Test the built parts on the Mac and walk through the pages (the «waiting for your test» list)','you'],
  ['staging: deploy آخرین نسخه، فرمان super برای مدیر پلتفرم، تست قفل شدن ورود و باز کردن آن، انتشار توافقنامه بعد از نظر وکیل','Staging: deploy the latest build, run super for the platform admin, test the sign-in lock and unlock, publish the agreement after the lawyer review','both'],
- ['بسته beta، قدم ۳: تیکت پشتیبانی (ساخته شد؛ ثبت روی Mac وقتی روشن شد)','Beta pack step 3: support tickets (built; saved on the Mac once it is on)','me'],
- ['بسته beta، قدم ۴ (الان): تازه‌های نسخه، وضعیت سرور، علامت «انجام شد» خودکار بازخوردها','Beta pack step 4 (now): release notes, server status, automatic «implemented» mark on feedback','me'],
- ['دسترسی در سطح سالن برای دام و گزارش روزانه','Salon-level permissions for livestock and the daily report','me'],
- ['مایل‌استون ۳، بخش ۶: وزن‌کشی و نمودار رشد','Milestone 3, part 6: weighing and the growth chart','me'],
+ ['مایل‌استون ۳، بخش ۶ (بعدی): وزن‌کشی و نمودار رشد','Milestone 3, part 6 (next): weighing and the growth chart','me'],
  ['مایل‌استون ۳، بخش‌های ۷ تا ۹','Milestone 3, parts 7 to 9','me'],
 ];
 /* Built but not yet tested by the PO (PO rule 2026-12-10): leaves only on his word. [fa, en, built, commit] */
 const TESTS=[
- ['دسترسی سطح سالن: دام و گزارش روزانه فقط سالن‌های خود عضو','Salon-level access: animals and daily rows of own salons only','۱۲ دسامبر','—'],
+ ['دسترسی سطح سالن: دام و گزارش روزانه فقط سالن‌های خود عضو','Salon-level access: animals and daily rows of own salons only','۱۲ دسامبر','84eda83'],
+ ['بسته beta، قدم ۳ و ۴: تیکت پشتیبانی، تازه‌ها، وضعیت سرور','Beta pack steps 3 and 4: support tickets, release notes, server status','۱۲ دسامبر','46a92f0'],
  ['ساختار شرکت، مزرعه و جایگاه با ویزارد ساخت مزرعه','Company, farm and place structure with the farm wizard','۸ دسامبر','df01fe0'],
  ['اعضا و دسترسی، نقش‌ها و ویرایشگر دسترسی','Members and access, roles and the access editor','۹ دسامبر','d697ace'],
  ['اعلان‌ها و صندوق اعلان','Notifications and the inbox','۸ دسامبر','76650c8'],
@@ -263,7 +261,7 @@ const EXTRAS=[
  ['بسته beta، قدم ۱: مدیر کل پلتفرم، توافقنامه در اولین ورود، ثبت خودکار خطا','Beta pack step 1: platform super user, first-login agreement, automatic error log','۱۱ دسامبر','11 Dec','test','x'],
  ['بسته beta، قدم ۲: بازخورد کنار هر پنل با عکس، وضعیت و پاسخ','Beta pack step 2: feedback beside each panel with pictures, status and replies','۱۱ دسامبر','11 Dec','test','x'],
  ['بسته beta، قدم ۳: تیکت پشتیبانی','Beta pack step 3: support tickets','۱۲ دسامبر','12 Dec','test','x'],
- ['بسته beta، قدم ۴: تازه‌های نسخه داخل نرم‌افزار (BL-008)، صفحه وضعیت سرور (BL-007)، علامت «انجام شد» خودکار','Beta pack step 4: in-app release notes (BL-008), server status page (BL-007), automatic «implemented» mark','الان','Now','doing','x'],
+ ['بسته beta، قدم ۴: تازه‌های نسخه داخل نرم‌افزار (BL-008)، صفحه وضعیت سرور (BL-007)، علامت «انجام شد» خودکار','Beta pack step 4: in-app release notes (BL-008), server status page (BL-007), automatic «implemented» mark','۱۲ دسامبر','12 Dec','test','x'],
  ['باز کردن قفل ورود عضو بعد از ۵ رمز اشتباه، و پیام راهنما در صفحه ورود','Unlock a member after 5 wrong passwords, with a hint on the login page','۱۱ دسامبر','11 Dec','test','x'],
  ['انتشار نسخه ۱ توافقنامه روی سرور','Publish agreement version 1 on the server','بعد از نظر وکیل، توسط شما','After the lawyer review, by you','wait','x'],
  ['لایسنس و پلن‌های رایگان و پولی','Licensing and free or paid plans','با تأیید شما؛ سقف پلن رایگان و درگاه پرداخت هنوز باز است','On your go; free-plan limits and payment gateway still open','wait','x'],
@@ -281,7 +279,7 @@ const EXTRAS=[
  ['گروه‌بندی تنظیمات، گونه و نژاد، واحدها با تبدیل، کالاها','Settings groups, species and breeds, units with conversion, items','۹ دسامبر','9 Dec','test',2],
  ['گزارش روزانه، چهار دور اصلاح: ویزارد، مرور مدیریت، بررسی خودکار و هشدار، برگه به شکل FMS قدیم','Daily report, four rounds of changes: wizard, management review, automatic checks and alarms, old-FMS-style sheet','۱۰ و ۱۱ دسامبر','10 and 11 Dec','test',2],
  ['مجوزهای دام در نقش‌ها و نقش «دامدار»','Livestock permissions in roles and the herd keeper role','۱۰ دسامبر','10 Dec','test',3],
- ['دسترسی در سطح سالن (مثلا دامدار فقط سالن ۲ و ۳)','Salon-level permissions (e.g. a keeper sees only salons 2 and 3)','ساخته شد ۱۲ دسامبر، منتظر تست شما (هنوز روی Mac ثبت نشده)','Built 12 Dec, awaiting your test (not yet committed on the Mac)','test',3],
+ ['دسترسی در سطح سالن (مثلا دامدار فقط سالن ۲ و ۳)','Salon-level permissions (e.g. a keeper sees only salons 2 and 3)','ساخته شد ۱۲ دسامبر، منتظر تست شما','Built 12 Dec, awaiting your test','test',3],
  ['آمار دام هر سالن در گزارش روزانه','Animal counts per salon in the daily report','مایل‌استون ۳','Milestone 3','wait',3],
  ['زایش، تلف و خروج روز در گزارش روزانه، خودکار و بدون ورود دوباره','The day’s births, deaths and exits in the daily report, automatic','مایل‌استون ۳','Milestone 3','wait',3],
  ['هشدار «تلفات بیش از حد» در گزارش روزانه','The «too many deaths» alarm in the daily report','مایل‌استون ۳، بخش ۷','Milestone 3, part 7','wait',3],
