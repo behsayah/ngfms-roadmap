@@ -13,7 +13,7 @@ PICTURE: D3 road with donut stations (stage mix per milestone), then a 50-item w
 COLOUR and TYPE: deep field green ground band, wheat accent, white panels; Tahoma for Persian, Red Hat Display for English.
 LAYOUT: band with title + KPIs, road figure full width, detail panel beside steps list, waffle grid below.
 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#0e1612);--panel:light-dark(#ffffff,#16221b);--ink:light-dark(#1b2a21,#e8efe9);--mute:light-dark(#5b6b61,#9db0a4);--line:light-dark(#dfe3dc,#2a3a31);--band:#1f3d2b;--wheat:#e9b949;--s0:light-dark(#e3e6e1,#2b362f);--s1:#b9d3c2;--s2:#e9b949;--s3:#3f8f5a;--s4:#1f3d2b}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#0e1612);--panel:light-dark(#ffffff,#16221b);--ink:light-dark(#1b2a21,#e8efe9);--mute:light-dark(#5b6b61,#9db0a4);--line:light-dark(#dfe3dc,#2a3a31);--band:#1f3d2b;--wheat:#e9b949;--s0:light-dark(#e3e6e1,#2b362f);--s1:#b9d3c2;--s2:#e9b949;--s3:#3f8f5a;--s4:#1f3d2b;--untested:repeating-linear-gradient(135deg,#e9b949 0 4px,#fff7df 4px 8px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tahoma,Arial,sans-serif;overflow-x:clip}
@@ -26,7 +26,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 6px;text-wrap:bala
 .sub{margin:0;color:#cfdcd2;max-width:62ch}
 .lang{background:transparent;color:#f3f1e7;border:1px solid #7f9e88;border-radius:999px;min-height:44px;padding:0 18px;font:inherit;cursor:pointer}
 .lang:focus-visible,button:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
 .kpi{border-top:2px solid #5f8a6c;padding-top:8px}
 .kpi b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;color:#fff;white-space:nowrap}
 .kpi span{font-size:14px;color:#cfdcd2}
@@ -65,7 +65,8 @@ ol.steps li{padding:6px 0}
 .extras th,.extras td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .extras th{font-size:13px;color:var(--mute);font-weight:600}
 .st{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.st.doing{background:var(--s2);color:#1b2a21}.st.wait{background:var(--s1);color:#1b2a21}.st.later{background:var(--s0);color:var(--ink)}.st.done{background:var(--s3,#2f7d4f);color:#fff}
+.st.doing{background:var(--s2);color:#1b2a21}.st.wait{background:var(--s1);color:#1b2a21}.st.later{background:var(--s0);color:var(--ink)}.st.done{background:var(--s3,#2f7d4f);color:#fff}.st.test{background:#fff3cf;color:#1b2a21;border:1px dashed #c9971f}
+.legend i.untested{background:var(--untested)}
 .viz{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:14px}
 .vcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
 .vcard h3{margin:0 0 2px;font-size:17px}
@@ -213,11 +214,10 @@ const M=[
   parts:[['آزمون پذیرش کاربر','User acceptance testing',0],['انتشار روی سرور','Release on the server',0]]},
 ];
 const STEPS=[
- ['مرور صفحه‌ها در مرورگر روی Mac (مایل‌استون ۲) و صفحه دام‌ها با جستجو، Excel، پروفایل و ورود از Excel','Browser walkthrough on the Mac (milestone 2) and the animals page with search, Excel, profile and Excel import','you'],
- ['مرور سه اصلاح گزارش روزانه: ویزارد، «مرور گزارش‌ها» و مجوز اصلاح','Review the three daily report changes: wizard, overview and correction permission','you'],
- ['رفع هر اشکالی که در مرور Mac پیدا شود','Fix anything the Mac walkthrough finds','me'],
- ['staging: گواهی SSL و حساب‌های خانواده (DNS آماده است)','Staging: SSL certificate and family accounts (DNS is ready)','both'],
- ['بسته beta، قدم ۳ و ۴: تیکت پشتیبانی، تازه‌های نسخه و وضعیت سرور','Beta pack steps 3 and 4: support tickets, release notes and server status','me'],
+ ['تست بخش‌های ساخته‌شده روی Mac و مرور صفحه‌ها در مرورگر (فهرست «منتظر تست شما»)','Test the built parts on the Mac and walk through the pages (the «waiting for your test» list)','you'],
+ ['staging: deploy آخرین نسخه، فرمان super برای مدیر پلتفرم، انتشار توافقنامه بعد از نظر وکیل','Staging: deploy the latest build, run super for the platform admin, publish the agreement after the lawyer review','both'],
+ ['بسته beta، قدم ۳: تیکت پشتیبانی','Beta pack step 3: support tickets','me'],
+ ['بسته beta، قدم ۴: تازه‌های نسخه، وضعیت سرور، علامت «انجام شد» خودکار بازخوردها','Beta pack step 4: release notes, server status, automatic «implemented» mark on feedback','me'],
  ['دسترسی در سطح سالن برای دام و گزارش روزانه','Salon-level permissions for livestock and the daily report','me'],
  ['مایل‌استون ۳، بخش ۶: وزن‌کشی و نمودار رشد','Milestone 3, part 6: weighing and the growth chart','me'],
  ['مایل‌استون ۳، بخش‌های ۷ تا ۹','Milestone 3, parts 7 to 9','me'],
@@ -249,22 +249,28 @@ function tests(){
   document.getElementById('tests').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${TESTS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[2].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('دسامبر','Dec')}</td><td dir="ltr">${e[3]}</td></tr>`).join('')}</tbody>`;
 }
 const EXTRAS=[
- ['راه‌اندازی staging روی avingen.ir برای خانواده','Staging on avingen.ir for the family','نصب، SSL، حساب‌ها، deploy با یک فرمان و پشتیبان‌گیری انجام شد (۱۱ دسامبر)','Install, SSL, accounts, one-command deploy and backups done (11 Dec)','done'],
- ['نقشه راه و تازه‌ها داخل خود نرم‌افزار: مدیر سایت همه را می‌بیند، مدیران شرکت‌ها کارهای در دست و تازه منتشرشده را؛ هر انتشار تازه به مدیران شرکت‌ها اعلان می‌شود (BL-008)','Roadmap and news inside the app: site admins see all, company managers see work in progress and new releases; each release notifies company managers (BL-008)','بعد از staging، با تأیید شما','After staging, on your go','wait'],
- ['آستانه‌های قابل تنظیم گزارش روزانه برای هر شرکت (BL-009)','Editable daily report thresholds per company (BL-009)','مایل‌استون ۸ (تصمیم شما)','Milestone 8 (your decision)','later'],
- ['بسته پشتیبانی نسخه beta: مدیر کل پلتفرم، ثبت خودکار خطا، بازخورد کنار هر پنل با عکس و وضعیت، تیکت پشتیبانی، تازه‌های نسخه','Beta support pack: platform super user, automatic error log, feedback beside each panel with images and status, support tickets, release notes','قدم ۱ و ۲ ساخته شد (9e97c9a، a0a5284)؛ قدم ۳ تیکت در حال ساخت؛ بعد دسترسی سالن و بخش ۶ دام','Steps 1 and 2 built (9e97c9a, a0a5284); step 3 tickets in progress; then salon permissions and livestock part 6','doing'],
- ['دسترسی در سطح سالن (مثلا دامدار فقط سالن ۲ و ۳) برای دام و گزارش روزانه','Salon-level permissions (e.g. a keeper sees only salons 2 and 3) for livestock and the daily report','بعد از بسته beta، قبل از بخش ۶ دام (تصمیم شما، ۱۱ دسامبر)','After the beta pack, before livestock part 6 (your decision, 11 Dec)','wait'],
- ['گزارش روزانه: انتخاب هر تاریخ گذشته در «مرور گزارش‌ها»، ثابت ماندن دکمه‌ها، جدول مرجع دقیقاً مثل FMS قدیمی','Daily report: pick any past date in the overview, buttons that stay put, reference table exactly like the old FMS','ساخته شد (b0f83fa)؛ منتظر تست شما','Built (b0f83fa); waiting for your test','done'],
- ['توافقنامه استفاده در اولین ورود (clickwrap): نسخه‌دار، قابل ویرایش توسط مدیر سیستم، پذیرش دوباره با نسخه تازه، ثبت کاربر، زمان، IP و نسخه به عنوان مدرک','Usage agreement on first login (clickwrap): versioned, editable by system admins, re-accept on a new version, logs user, time, IP and version as evidence','ساخته شد داخل بسته beta (9e97c9a، تصمیم شما ۱۱ دسامبر)؛ منتظر تست شما','Built inside the beta pack (9e97c9a, your decision 11 Dec); waiting for your test','done'],
- ['یادآوری گزارش ثبت‌نشده دیروز به مسئولان ثبت و مدیران','Reminder for a missing report to recorders and managers','مایل‌استون ۸ (تصمیم شما)','Milestone 8 (your decision)','later'],
- ['مدیر کل پلتفرم (super user)','Platform super user','ساخته شد (9e97c9a)؛ منتظر تست شما','Built (9e97c9a); waiting for your test','done'],
- ['صفحه وضعیت سرور: RAM، CPU، فضای درایو E، سرویس‌ها، هشدار','Server status page: RAM, CPU, drive E space, services, alerts','همراه مدیر کل پلتفرم (BL-007)','With the platform super user (BL-007)','wait'],
- ['لایسنس و پلن‌های رایگان و پولی','Licensing and free or paid plans','با تأیید شما؛ سقف پلن رایگان و درگاه پرداخت هنوز باز است','On your go; free limits and payment gateway still open','wait'],
+ ['راه‌اندازی سرور آزمایشی (staging) روی avingen.ir برای خانواده: نصب، SSL، حساب‌ها، deploy با یک فرمان، پشتیبان‌گیری، حساب نمونه demo','Staging server on avingen.ir for the family: install, SSL, accounts, one-command deploy, backups, demo account','۹ تا ۱۱ دسامبر','9 to 11 Dec','done'],
+ ['کپی داده و حساب‌های سرور روی Mac (pull:staging)','Copy server data and accounts to the Mac (pull:staging)','۱۱ دسامبر','11 Dec','done'],
+ ['بازطراحی کامل ظاهر با سیستم طراحی DS-01: پنجره تنظیمات، صفحه اعضا، تقویم، مودال‌ها','Full UI redesign on the DS-01 design system: settings window, members page, calendar, modals','۸ و ۹ دسامبر','8 and 9 Dec','test'],
+ ['نقش‌ها و ویرایشگر دسترسی (۶ نقش آماده، دسترسی تکی در هر سطح)','Roles and the access editor (6 ready roles, single permissions at any level)','۹ دسامبر','9 Dec','test'],
+ ['پروفایل من، دستگاه‌های من، خروج از همه دستگاه‌ها','My profile, my devices, sign out everywhere','۹ دسامبر','9 Dec','test'],
+ ['گزارش روزانه، چهار دور اصلاح: ویزارد، مرور مدیریت، بررسی خودکار و هشدار، برگه به شکل FMS قدیم','Daily report, four rounds of changes: wizard, management review, automatic checks and alarms, old-FMS-style sheet','۱۰ و ۱۱ دسامبر','10 and 11 Dec','test'],
+ ['بسته beta، قدم ۱: مدیر کل پلتفرم، توافقنامه در اولین ورود، ثبت خودکار خطا','Beta pack step 1: platform super user, first-login agreement, automatic error log','۱۱ دسامبر','11 Dec','test'],
+ ['بسته beta، قدم ۲: بازخورد کنار هر پنل با عکس، وضعیت و پاسخ','Beta pack step 2: feedback beside each panel with pictures, status and replies','۱۱ دسامبر','11 Dec','test'],
+ ['باز کردن قفل ورود عضو بعد از ۵ رمز اشتباه، و پیام راهنما در صفحه ورود','Unlock a member after 5 wrong passwords, with a hint on the login page','۱۱ دسامبر','11 Dec','test'],
+ ['۶ مرحله ثابت بازبینی بعد از هر بخش: خطر و امنیت، تمیزی کد، تست، مستندات و راهنمای ادامه کار، مهاجرت داده، نقشه راه','6 fixed review steps after every part: risk and security, code cleanup, tests, docs and handoff guide, data migration, roadmap','۱۲ دسامبر','12 Dec','done'],
+ ['بسته beta، قدم ۳: تیکت پشتیبانی','Beta pack step 3: support tickets','بعدی','Next','doing'],
+ ['بسته beta، قدم ۴: تازه‌های نسخه داخل نرم‌افزار (BL-008)، صفحه وضعیت سرور (BL-007)، علامت «انجام شد» خودکار','Beta pack step 4: in-app release notes (BL-008), server status page (BL-007), automatic «implemented» mark','بعد از قدم ۳','After step 3','wait'],
+ ['دسترسی در سطح سالن (مثلا دامدار فقط سالن ۲ و ۳)','Salon-level permissions (e.g. a keeper sees only salons 2 and 3)','بعد از بسته beta، قبل از بخش ۶ دام (تصمیم شما)','After the beta pack, before livestock part 6 (your decision)','wait'],
+ ['انتشار نسخه ۱ توافقنامه روی سرور','Publish agreement version 1 on the server','بعد از نظر وکیل، توسط شما','After the lawyer review, by you','wait'],
+ ['آستانه‌های قابل تنظیم گزارش روزانه (BL-009) و یادآوری گزارش ثبت‌نشده','Editable daily report thresholds (BL-009) and the missing-report reminder','مایل‌استون ۸ (تصمیم شما)','Milestone 8 (your decision)','later'],
+ ['لایسنس و پلن‌های رایگان و پولی','Licensing and free or paid plans','با تأیید شما؛ سقف پلن رایگان و درگاه پرداخت هنوز باز است','On your go; free-plan limits and payment gateway still open','wait'],
  ['بات پشتیبانی و لایسنس (بله یا سرور خارج)','Support and licensing bot (Bale or a server abroad)','با تأیید شما','On your go','wait'],
- ['رابط انگلیسی و تقویم میلادی','English interface and Gregorian calendar','با تأیید شما؛ انتخاب زبان در پروفایل ذخیره می‌شود','On your go; the language choice is already saved in the profile','wait'],
+ ['رابط انگلیسی و تقویم میلادی','English interface and Gregorian calendar','با تأیید شما','On your go','wait'],
  ['حالت تاریک برای کل برنامه','Dark mode for the whole app','با تأیید شما؛ رنگ‌های DS-01 آماده است','On your go; DS-01 colours are ready','wait'],
- ['نمادهای رنگی بخش‌ها (Gemini)','Colour section symbols (Gemini)','منتظر تصویرها از طرف شما؛ راهنما در SYMBOLS.md','Waiting for the images from you; brief in SYMBOLS.md','wait'],
- ['بازنگری ساختار منوها','Rethink the menu structure','وقتی ماژول‌ها زیاد شوند (تصمیم شما، ۹ دسامبر)','When modules grow (your decision, 9 Dec)','later'],
+ ['نمادهای رنگی بخش‌ها (Gemini)','Colour section symbols (Gemini)','منتظر تصویرها از طرف شما','Waiting for the images from you','wait'],
+ ['نمایش گرافیکی موجودی انبار (gauge)','Graphic stock gauges','شروع مایل‌استون ۶، منتظر نظر شما','Start of milestone 6, waiting for your answer','wait'],
+ ['بازنگری ساختار منوها','Rethink the menu structure','وقتی ماژول‌ها زیاد شوند (تصمیم شما)','When modules grow (your decision)','later'],
  ['ماموریت پرسنل','Staff missions','بعد از ۵۰ مورد ضروری','After the 50 required items','later'],
  ['ردیابی مسیر نگهبان و خریدار (BL-001)','Route tracking for guards and buyers (BL-001)','بعد از ۵۰ مورد ضروری','After the 50 required items','later'],
 ];
@@ -282,7 +288,7 @@ const VIZ=[
 ];
 function extras(){
   const h=lang==='fa'?['کار','زمان','وضعیت']:['Work','When','State'];
-  const st={done:['انجام شد','Done'],doing:['در جریان','In progress'],wait:['منتظر تأیید یا ورودی','Waiting for a go or input'],later:['بعداً','Later']};
+  const st={done:['انجام شد','Done'],test:['ساخته شد، منتظر تست شما','Built, waiting for your test'],doing:['در جریان','In progress'],wait:['منتظر تأیید یا ورودی','Waiting for a go or input'],later:['بعداً','Later']};
   document.getElementById('extras').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${EXTRAS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[3]}</td><td><span class="st ${e[4]}">${st[e[4]][L()]}</span></td></tr>`).join('')}</tbody>`;
 }
 /* ===== Pages (PO 2026-12-10): roadmap, software structure, project path, release phases ===== */
@@ -487,22 +493,25 @@ function drawViz(svgEl,kind){
 }
 const ALL=M.flatMap(m=>m.items.map(id=>({id,m:m.n})));
 const stageOf=id=>WS.has(id)?2:0;
+/* Walking-skeleton items whose screens the PO has not tested yet (M1 items passed his walkthrough). */
+const UNTESTED=new Set(['NFR-UX-001','NFR-DUP-001','CUR-ORG-001','CUR-ORG-002','CUR-ORG-003','CUR-SET-001','CUR-SET-002','CUR-SCH-001','REP-AUTH-001','REP-NOT-001','CUR-OPS-001','CUR-OPS-002','CUR-LIV-001']);
+const untested=id=>stageOf(id)===2&&UNTESTED.has(id);
 const prepared=new Set(['CUR-INV-001','CUR-INV-002']);
 let lang='fa',sel=3,filt=0;
 try{lang=localStorage.getItem('ngfms-road-lang')||'fa'}catch(e){}
 const h=location.hash.match(/^#m(\d+)$/);if(h&&+h[1]>=1&&+h[1]<=10)sel=+h[1];
 const T={
- title:['نقشه راه NGFMS: مایل‌استون ۳ (دام) شروع شد','NGFMS roadmap: milestone 3 (livestock) has started'],
- sub:['بخش ۱ دام، یعنی ثبت دام با پلاک و شناسه مرجع، ساخته شد. آزمون Mongo مایل‌استون ۲ روی Mac قبول شد و فقط مرور در مرورگر مانده است.','Livestock part 1, animal record with tags and reference id, is built. The milestone 2 Mongo test passed on the Mac; only the browser walkthrough remains.'],
+ title:['نقشه راه NGFMS: مایل‌استون ۳ (دام) در جریان','NGFMS roadmap: milestone 3 (livestock) in progress'],
+ sub:['بخش‌های ۱ تا ۵ دام ساخته شد. سرور آزمایشی برای خانواده راه افتاد و بسته پشتیبانی beta در حال ساخت است. خانه‌های راه‌راه زرد ساخته شده‌اند ولی هنوز تست نشده‌اند.','Livestock parts 1 to 5 are built. The test server for the family is live and the beta support pack is being built. Striped yellow squares are built but not tested yet.'],
  hint:['روی هر ایستگاه کلیک کنید تا بخش‌ها و کارهای بعدی آن را ببینید.','Click a station to see its parts and what comes next.'],
  nextTitle:['قدم‌های بعدی به ترتیب','Next steps, in order'],
  nextSub:['برچسب کنار هر قدم می‌گوید چه کسی آن را انجام می‌دهد.','The tag beside each step says who does it.'],
  wTitle:['۵۰ مورد ضروری، هر کدام در چه مرحله‌ای است','The 50 required items, stage by stage'],
- wSub:['هر خانه یک مورد است. رنگ، مرحله‌ای است که به آن رسیده. با فیلتر، فقط یک مایل‌استون را ببینید.','Each square is one item, coloured by the stage it has reached. Filter to one milestone.'],
+ wSub:['هر خانه یک مورد است. رنگ، مرحله‌ای است که به آن رسیده. زرد راه‌راه یعنی ساخته شده ولی هنوز تست نکرده‌اید. با فیلتر، فقط یک مایل‌استون را ببینید.','Each square is one item, coloured by the stage it has reached. Striped yellow means built but not tested by you yet. Filter to one milestone.'],
  tTitle:['منتظر تست شما','Waiting for your test'],
  tSub:['بخش‌هایی که ساخته شده و هنوز تست نکرده‌اید. هر مورد فقط وقتی برداشته می‌شود که بگویید تستش کردید.','Parts that are built and you have not tested yet. Each leaves only when you say you tested it.'],
- xTitle:['کارهای خارج از ۵۰ مورد و زمان هر کدام','Work outside the 50 items, and when each happens'],
- xSub:['هیچ کاری بدون تصمیم شما کنار گذاشته نمی‌شود. هر مورد اینجا با زمان توافق‌شده‌اش دیده می‌شود.','Nothing is dropped without your decision. Each item shows here with its agreed time.'],
+ xTitle:['کارهای بیرون از ۱۰ مرحله: چه کرده‌ایم و چه در راه است','Work outside the 10 milestones: what we did and what is coming'],
+ xSub:['کارهایی که جزو ۱۰ مرحله نبودند ولی برای راه‌اندازی، تست خانواده و پشتیبانی لازم شدند، با وضعیت و زمان هر کدام. هیچ کاری بدون تصمیم شما کنار گذاشته نمی‌شود.','Work that was not part of the 10 milestones but was needed for setup, family testing and support, with its state and time. Nothing is dropped without your decision.'],
  vTitle:['نمودارهای D3 نرم‌افزار: هر کدام چه نشان می‌دهد','The software\'s D3 charts: what each one shows'],
  vSub:['پیش‌نمایش کوچک هر نمودار با داده نمونه. نسخه واقعی در مایل‌استون نوشته‌شده، با داده خود مزرعه ساخته می‌شود.','A small preview of each chart with sample data. The real one is built in its milestone, on the farm\'s own data.'],
  sysTitle:['ساختار نرم‌افزار و دامنه‌ها','Software and domain structure'],
@@ -511,7 +520,7 @@ const T={
  pathSub:['دو مسیر کنار هم: ساخت نرم‌افزار و راه‌اندازی روی سرور برای تست خانواده. رنگ هر نقطه وضعیت آن را نشان می‌دهد.','Two lanes side by side: building the software and setting up the server for family testing. Each dot\'s colour shows its state.'],
  phTitle:['فازهای انتشار (release)','Release phases'],
  phSub:['انتشار اول همان ۵۰ مورد ضروری است. بقیه قابلیت‌ها طبق تصمیم‌های مستندات تحویل در انتشارهای بعدی می‌آیند.','Release 1 is the 50 required items. Other features follow in later releases, as decided in the handoff.'],
- foot:['وضعیت تا ۱۰ دسامبر ۲۰۲۶، از docs/milestones/ROADMAP.md و جدول ۵۰ مورد ضروری H04.','Status as of 10 December 2026, from docs/milestones/ROADMAP.md and the H04 table of 50 required items.'],
+ foot:['وضعیت تا ۱۲ دسامبر ۲۰۲۶، از docs/milestones/ROADMAP.md و جدول ۵۰ مورد ضروری H04.','Status as of 12 December 2026, from docs/milestones/ROADMAP.md and the H04 table of 50 required items.'],
 };
 const L=()=>lang==='fa'?0:1;
 const nf=n=>lang==='fa'?n.toLocaleString('fa-IR'):String(n);
@@ -526,9 +535,9 @@ function texts(){
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t][L()]});
   document.getElementById('lang').textContent=lang==='fa'?'English':'فارسی';
   const wsN=ALL.filter(x=>stageOf(x.id)===2).length;
-  const K=[[nf(3)+' / '+nf(10),'مایل‌استون در جریان','Milestone in progress',1],[nf(0)+' / '+nf(50),'مورد در مرحله تولید','Items in production'],[nf(wsN)+' / '+nf(50),'مورد در مرحله اسکلت کارا','Items in walking skeleton',1],[nf(50-wsN),'مورد هنوز شروع نشده','Items not started yet']];
+  const K=[[nf(3)+' / '+nf(10),'مایل‌استون در جریان','Milestone in progress',1],[nf(0)+' / '+nf(50),'مورد در مرحله تولید','Items in production'],[nf(wsN)+' / '+nf(50),'مورد در مرحله اسکلت کارا','Items in walking skeleton',1],[nf(ALL.filter(x=>untested(x.id)).length),'مورد ساخته‌شده منتظر تست شما','Built items waiting for your test'],[nf(50-wsN),'مورد هنوز شروع نشده','Items not started yet']];
   d3.select('#kpis').selectAll('div').data(K).join('div').attr('class',d=>'kpi'+(d[3]?' hi':'')).html(d=>`<b>${d[0]}</b><span>${lang==='fa'?d[1]:d[2]}</span>`);
-  d3.select('#legend').selectAll('span').data(STAGES).join('span').html(d=>`<i style="background:${d.c}"></i>${d[lang]}`);
+  d3.select('#legend').selectAll('span').data([...STAGES,{fa:'ساخته شد، منتظر تست شما',en:'Built, waiting for your test',c:'var(--untested)'}]).join('span').html(d=>`<i style="background:${d.c}"></i>${d[lang]}`);
   d3.select('#steps').selectAll('li').data(STEPS).join('li').html(d=>{const w={you:['شما','You'],me:['Claude','Claude'],both:['هر دو','Both']}[d[2]];return `${lang==='fa'?d[0]:d[1]}<span class="who${d[2]==='me'?' me':''}">${w[L()]}</span>`});
   d3.select('#chips').selectAll('button').data(d3.range(0,9)).join('button').attr('class','chip').attr('type','button')
     .attr('aria-pressed',d=>d===filt).text(d=>d===0?(lang==='fa'?'همه':'All'):(lang==='fa'?'مایل‌استون '+nf(d):'Milestone '+d))
@@ -554,8 +563,8 @@ function waffle(){
   g.select('h4').text(d=>(lang==='fa'?nf(d.n)+'. ':d.n+'. ')+d[lang]);
   g.select('.cells').selectAll('button').data(d=>d.items.map(id=>({id,m:d.n}))).join('button')
    .attr('class','cell').attr('type','button').attr('aria-label',d=>d.id)
-   .style('background',d=>STAGES[stageOf(d.id)].c).style('outline',d=>stageOf(d.id)===0&&prepared.has(d.id)?'2px dashed var(--s2)':null)
-   .on('mousemove focus',(e,d)=>{const r=e.target.getBoundingClientRect();showTip(e.clientX?e:{clientX:r.left,clientY:r.bottom},`${d.id} · ${STAGES[stageOf(d.id)][lang]}`)})
+   .style('background',d=>untested(d.id)?'var(--untested)':STAGES[stageOf(d.id)].c).style('outline',d=>stageOf(d.id)===0&&prepared.has(d.id)?'2px dashed var(--s2)':null)
+   .on('mousemove focus',(e,d)=>{const r=e.target.getBoundingClientRect();showTip(e.clientX?e:{clientX:r.left,clientY:r.bottom},`${d.id} · ${STAGES[stageOf(d.id)][lang]}${untested(d.id)?(lang==='fa'?' · ساخته شد، منتظر تست شما':' · built, waiting for your test'):''}`)})
    .on('mouseleave blur',hideTip).on('click',(e,d)=>pick(d.m));
 }
 
