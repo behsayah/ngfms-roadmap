@@ -219,7 +219,7 @@ const M=[
 ];
 const STEPS=[
  ['تست بخش‌های ساخته‌شده روی Mac و مرور صفحه‌ها در مرورگر (فهرست «منتظر تست شما»)','Test the built parts on the Mac and walk through the pages (the «waiting for your test» list)','you'],
- ['staging: deploy آخرین نسخه، فرمان super برای مدیر پلتفرم، انتشار توافقنامه بعد از نظر وکیل','Staging: deploy the latest build, run super for the platform admin, publish the agreement after the lawyer review','both'],
+ ['staging: deploy آخرین نسخه، فرمان super برای مدیر پلتفرم، تست قفل شدن ورود و باز کردن آن، انتشار توافقنامه بعد از نظر وکیل','Staging: deploy the latest build, run super for the platform admin, test the sign-in lock and unlock, publish the agreement after the lawyer review','both'],
  ['بسته beta، قدم ۳: تیکت پشتیبانی (ساخته شد؛ ثبت روی Mac وقتی روشن شد)','Beta pack step 3: support tickets (built; saved on the Mac once it is on)','me'],
  ['بسته beta، قدم ۴ (الان): تازه‌های نسخه، وضعیت سرور، علامت «انجام شد» خودکار بازخوردها','Beta pack step 4 (now): release notes, server status, automatic «implemented» mark on feedback','me'],
  ['دسترسی در سطح سالن برای دام و گزارش روزانه','Salon-level permissions for livestock and the daily report','me'],
@@ -247,6 +247,7 @@ const TESTS=[
  ['بسته beta، قدم ۲: بازخورد کنار هر پنل با عکس، وضعیت و پاسخ','Beta pack step 2: feedback beside each panel with pictures, status and replies','۱۱ دسامبر','a0a5284'],
  ['seed دوباره بعد از اصلاح تکراری بودن دسترسی','Seed again after the duplicate-grant fix','۱۱ دسامبر','4340388'],
  ['دیدن و باز کردن قفل ورود عضو (۵ رمز اشتباه) در پنجره دسترسی‌های او','See and clear a member sign-in lock (5 wrong passwords) in their access window','۱۱ دسامبر','350a8fb'],
+ ['روی سرور بعد از deploy: سناریوی قفل شدن ورود (۵ رمز اشتباه، پیام صفحه ورود، باز کردن قفل، ورود دوباره، سابقه تغییرات)','On the server after deploy: sign-in lock scenario (5 wrong passwords, login page message, unlock, sign in again, audit)','۱۲ دسامبر','350a8fb'],
 ];
 function tests(){
   const h=lang==='fa'?['بخش','ساخته شده','commit']:['Part','Built','Commit'];
