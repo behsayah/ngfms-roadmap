@@ -67,6 +67,7 @@ ol.steps li{padding:6px 0}
 .st{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;white-space:nowrap}
 .st.doing{background:var(--s2);color:#1b2a21}.st.wait{background:var(--s1);color:#1b2a21}.st.later{background:var(--s0);color:var(--ink)}.st.done{background:var(--s3,#2f7d4f);color:#fff}.st.test{background:#fff3cf;color:#1b2a21;border:1px dashed #c9971f}
 .legend i.untested{background:var(--untested)}
+.wlegend{margin:10px 0 4px}.wlegend i{width:16px!important;height:16px!important}
 .viz{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:14px}
 .vcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
 .vcard h3{margin:0 0 2px;font-size:17px}
@@ -133,6 +134,7 @@ ol.steps li{padding:6px 0}
     <section class="card" style="margin-top:20px">
       <h2 data-t="wTitle">۵۰ مورد ضروری، هر کدام در چه مرحله‌ای است</h2>
       <p class="muted" data-t="wSub">هر خانه یک مورد است. رنگ، مرحله‌ای است که به آن رسیده. با فیلتر، فقط یک مایل‌استون را ببینید.</p>
+      <div class="legend wlegend" id="wlegend"></div>
       <div class="chips" id="chips"></div>
       <div class="waffle" id="waffle"></div>
     </section>
@@ -537,6 +539,11 @@ function texts(){
   const wsN=ALL.filter(x=>stageOf(x.id)===2).length;
   const K=[[nf(3)+' / '+nf(10),'مایل‌استون در جریان','Milestone in progress',1],[nf(0)+' / '+nf(50),'مورد در مرحله تولید','Items in production'],[nf(wsN)+' / '+nf(50),'مورد در مرحله اسکلت کارا','Items in walking skeleton',1],[nf(ALL.filter(x=>untested(x.id)).length),'مورد ساخته‌شده منتظر تست شما','Built items waiting for your test'],[nf(50-wsN),'مورد هنوز شروع نشده','Items not started yet']];
   d3.select('#kpis').selectAll('div').data(K).join('div').attr('class',d=>'kpi'+(d[3]?' hi':'')).html(d=>`<b>${d[0]}</b><span>${lang==='fa'?d[1]:d[2]}</span>`);
+  d3.select('#wlegend').selectAll('span').data([
+   {fa:'خانه پر زرد: ساخته شده و شما تستش کرده‌اید',en:'Solid yellow: built and tested by you',c:'var(--s2)'},
+   {fa:'خانه هاشورخورده زرد: ساخته شده، هنوز تست نکرده‌اید',en:'Hatched yellow: built, not tested by you yet',c:'var(--untested)'},
+   {fa:'خانه پر سبز: آماده تولید',en:'Solid green: production ready',c:'var(--s3)'},
+   {fa:'خانه خاکستری: شروع نشده',en:'Grey: not started',c:'var(--s0)'}]).join('span').html(d=>`<i style="background:${d.c}"></i>${d[lang]}`);
   d3.select('#legend').selectAll('span').data([...STAGES,{fa:'ساخته شد، منتظر تست شما',en:'Built, waiting for your test',c:'var(--untested)'}]).join('span').html(d=>`<i style="background:${d.c}"></i>${d[lang]}`);
   d3.select('#steps').selectAll('li').data(STEPS).join('li').html(d=>{const w={you:['شما','You'],me:['Claude','Claude'],both:['هر دو','Both']}[d[2]];return `${lang==='fa'?d[0]:d[1]}<span class="who${d[2]==='me'?' me':''}">${w[L()]}</span>`});
   d3.select('#chips').selectAll('button').data(d3.range(0,9)).join('button').attr('class','chip').attr('type','button')
