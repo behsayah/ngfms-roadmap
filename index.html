@@ -229,6 +229,7 @@ const STEPS=[
 ];
 /* Built but not yet tested by the PO (PO rule 2026-12-10): leaves only on his word. [fa, en, built, commit] */
 const TESTS=[
+ ['کنترل خطای داده و موارد مشکوک (DC-1..12)','Data control and doubtful cases (DC-1..12)','۲۷ دسامبر','PR','هنوز تست نشده','Not tested yet'],
  ['سن قوچ در روز آبستنی، شمارش بدون اعشار برای «عدد»، شرکت نمونه بدون دعوت و رمز موقت (HF-10، QTY-7، MAIL-10)','Sire age at conception, no fractions for units counted whole, the sample company sends no invitations or passwords (HF-10, QTY-7, MAIL-10)','۲۷ دسامبر','a96468069','هنوز تست نشده','Not tested yet'],
  ['سونوگرافی بعدی بدون سن جنین، موعد زایش قبلی را نگه می‌دارد (PG-10)','A later pregnancy check without a fetal age keeps the earlier lambing window (PG-10)','۲۷ دسامبر','c2db6e841','هنوز تست نشده','Not tested yet'],
  ['تست خودکار روی سرور: ۶۰ از ۶۱ تست درست؛ خطای «ورود دوباره» روی اینترنت کند اصلاح شد (SLN-11)','Automatic tests on the server: 60 of 61 passed; the «sign in again» bug on a slow line is fixed (SLN-11)','۲۷ دسامبر','509efe411','درست شد (روی سرور)','Passed (on the server)'],
@@ -304,6 +305,7 @@ function tests(){
 /* Every piece of work added during the project, beyond the 53 required items. [fa, en, when fa, when en, state, stage]
    stage: the milestone it belongs to (shown as added squares in that milestone), or 'x' for the «اکسترا» stage. */
 const EXTRAS=[
+ ['کنترل خطای داده دام: ثبت ناممکن رد می‌شود؛ ثبت مشکوک ذخیره و به «مسئول درستی داده‌ها» خبر داده می‌شود و در صفحه «موارد مشکوک» تا بسته شدن پیگیری می‌شود','Livestock data control: impossible entries are refused; doubtful ones are saved, the responsible member is told and follows them up on the «doubtful cases» page','۲۷ دسامبر','27 Dec','test',4],
  ['نقشه مزرعه: چند لند، کشیدن سالن و انبار با ماوس با طول و عرض واقعی، نمای دوبعدی و سه‌بعدی با تعداد دام (نسخه دوبعدی ساخته شد؛ سه‌بعدی در مایل‌استون ۸)','Farm map: several lands, salons and warehouses drawn with the mouse at real size, 2D and 3D views with animal counts (2D version built; 3D in milestone 8)','۲۵ دسامبر','25 Dec','test','x'],
  ['دعوت تسترها: «در انتظار ورود»، ارسال دوباره دعوت، رمز موقت یک‌باره، و ایمیل واقعی نرم‌افزار با حساب ایمیل نرم‌افزار قبلی','Inviting testers: «waiting for first sign-in», resend invitation, one-time temporary password, and real app email with the old software’s mail account','۲۴ دسامبر','24 Dec','test','x'],
  ['گزارش تلفات از تاریخ تا تاریخ: هر تلف با علت خروج، علت و توضیح پیگیری، بستن‌کننده و زمان؛ Excel و چاپ A4','Mortality report from date to date: each death with exit reason, follow-up cause and note, who closed it and when; Excel and A4 print','۲۳ دسامبر','23 Dec','test',3],
