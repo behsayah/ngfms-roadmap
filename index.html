@@ -97,6 +97,20 @@ ol.steps li{padding:6px 0}
 .phase li{padding:3px 0}
 .phase.now{border-color:var(--band);box-shadow:0 0 0 2px color-mix(in srgb,var(--band) 30%,transparent)}
 .badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:var(--s1);color:#1b2a21;width:max-content}
+td.ltr{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:13px}:lang(fa) td.ltr{text-align:right}
+.scroll{overflow-x:auto;max-width:100%}
+.more{margin-top:12px}.more[hidden]{display:none}
+.card,.legend,.vcard{overflow-wrap:anywhere}.extras td:not(:first-child){overflow-wrap:normal}td.ltr,.extras th{white-space:nowrap}
+@media(max-width:700px){
+ .band{padding-inline:12px}.card{padding:16px 14px}
+ .stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}.stack thead{display:none}
+ .stack tr{border-bottom:1px solid var(--line);padding:10px 0}
+ .stack td{border:0;padding:2px 0}.stack td:not(:first-child){display:flex;gap:8px;font-size:14px;color:var(--mute)}
+ .stack td:not(:first-child)::before{content:attr(data-h) ':';flex:none}
+ .stack td.ltr{direction:inherit}
+ .viz{grid-template-columns:minmax(0,1fr)}.phases{grid-template-columns:minmax(0,1fr)}
+}
+.pathtxt{font-size:14px;line-height:1.35;color:var(--ink)}.pathtxt b{font-weight:700}.pathtxt small{display:block;font-size:12px;color:var(--mute)}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.fig{min-height:820px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -192,19 +206,19 @@ ol.steps li{padding:6px 0}
 {
 const STAGES=[{fa:'شروع نشده',en:'Not started',c:'var(--s0)'},{fa:'نمونه اولیه',en:'Prototype',c:'var(--s1)'},{fa:'اسکلت کارا',en:'Walking skeleton',c:'var(--s2)'},{fa:'آماده تولید',en:'Production',c:'var(--s3)'},{fa:'تأیید کاربر',en:'UAT',c:'var(--s4)'}];
 const range=(p,a,b)=>d3.range(a,b+1).map(i=>`${p}-${String(i).padStart(3,'0')}`);
-const WS=new Set(['CUR-INV-001','CUR-INV-002','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001','NFR-UX-001','NFR-DUP-001','CUR-ORG-001','CUR-ORG-002','CUR-ORG-003','CUR-SET-001','CUR-SET-002','CUR-SCH-001','REP-AUTH-001','REP-NOT-001','CUR-OPS-001','CUR-OPS-002','CUR-LIV-001','CUR-LIV-002','CUR-LIV-003','CUR-LIV-004','CUR-LIV-005','CUR-LIV-006','CUR-BAT-001','CUR-BREED-001']);
+const WS=new Set(['CUR-INV-001','CUR-INV-002','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001','NFR-UX-001','NFR-DUP-001','CUR-ORG-001','CUR-ORG-002','CUR-ORG-003','CUR-SET-001','CUR-SET-002','CUR-SCH-001','REP-AUTH-001','REP-NOT-001','CUR-OPS-001','CUR-OPS-002','CUR-LIV-001','CUR-LIV-002','CUR-LIV-003','CUR-LIV-004','CUR-LIV-005','CUR-LIV-006','CUR-BAT-001','CUR-BREED-001',...range('CUR-REP',1,5),...range('CUR-VET',1,2),...range('CUR-WORK',1,2)]);
 const M=[
  {n:1,fa:'اسکلت اولیه',en:'Walking skeleton',state:'done',items:[],touch:['CUR-INV-001','CUR-INV-002','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001'],
   dfa:'زیرساخت، ورود، مجوزها، شمارش و تعدیل موجودی، دفتر موجودی و audit.',den:'Infrastructure, sign-in, permissions, stock count and adjustment, ledger and audit.',
   parts:[['زیرساخت Mongo و Keycloak','Mongo and Keycloak infrastructure',1],['ورود و مجوزها','Sign-in and permissions',1],['شمارش و تعدیل موجودی','Stock count and adjustment',1],['دفتر موجودی','Stock ledger',1],['سابقه تغییرات (audit)','Audit trail',1],['آزمون Mongo و مرور در مرورگر روی Mac','Mongo test and browser walkthrough on the Mac',1]]},
- {n:2,fa:'پوسته و زیرساخت مشترک',en:'Shared shell and platform',state:'now',items:[...range('CUR-ORG',1,3),...range('CUR-OPS',1,2),...range('CUR-SET',1,2),'CUR-SCH-001','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001','NFR-UX-001','NFR-DUP-001','REP-AUTH-001','REP-NOT-001'],
+ {n:2,fa:'پوسته و زیرساخت مشترک',en:'Shared shell and platform',state:'test',items:[...range('CUR-ORG',1,3),...range('CUR-OPS',1,2),...range('CUR-SET',1,2),'CUR-SCH-001','NEW-AUD-001','NFR-TEN-001','NFR-SEC-001','NFR-DAT-001','NFR-QLT-001','NFR-UX-001','NFR-DUP-001','REP-AUTH-001','REP-NOT-001'],
   dfa:'همه بخش‌ها ساخته شده و آزمون Mongo روی Mac قبول شد (۱۵ از ۱۵)؛ فقط مرور صفحه‌ها در مرورگر مانده است. سه اصلاح گزارش روزانه هم ساخته شد.',den:'Every part is built and the Mongo test passed on the Mac (15/15); only the browser walkthrough remains. The three daily report changes are built.',
   parts:[['ساختار شرکت، مزرعه و جایگاه','Company, farm and place structure',1],['تنظیمات','Settings',1],['زمان‌بندی کارهای دوره‌ای','Recurring work schedule',1],['سابقه تغییرات کامل (audit) با زنجیره hash','Full audit with hash chain',1],['احراز هویت و اعضا','Authentication and members',1],['اعلان‌ها','Notifications',1],['شش نیاز غیرکارکردی پایه (NFR)','6 base NFRs',1],['بازطراحی ظاهر با DS-01','UI redesign on DS-01',1],['نقش‌ها و ویرایشگر دسترسی','Roles and access editor',1],['پروفایل و دستگاه‌های من','Profile and my devices',1],['گروه‌بندی تنظیمات، واحدها، کالاها و مواد اولیه','Settings groups, units, items and feed materials',1],['چک‌لیست روزانه و گزارش وضعیت روزانه (CUR-OPS-001..002)','Daily checklist and daily status report (CUR-OPS-001..002)',1],['آزمون Mongo روی Mac (۱۵ از ۱۵ قبول)','Mongo test on the Mac (15/15 passed)',1],['مرور کامل صفحه‌ها در مرورگر روی Mac','Full browser walkthrough on the Mac',0],['گزارش روزانه: مجوز اصلاح روزهای قبل، نمای مرور مدیریت، فرم ویزاردی','Daily report: permission for past-day edits, management review view, wizard form',1]]},
- {n:3,fa:'دام',en:'Livestock core',state:'now',items:[...range('CUR-LIV',1,7),'CUR-BAT-001','CUR-BREED-001'],dfa:'شروع شد (۱۰ دسامبر). بخش‌های ۱ تا ۱۰ ساخته شد: ثبت دام و شناسه، فهرست و Excel، پروفایل، ورود از Excel، جابجایی، وزن‌کشی و نمودار رشد، خروج دام با هشدار تلفات زیاد، عملیات گروهی، گروه‌های پرورشی و نژاد (گله مولد، آمیخته، مخفف نژاد)، تکمیل اطلاعات دام (گواهی هویت، ستاره، یادداشت، وزن خروج، برچسب‌های دام). بهبود فایل Excel و چراغ «تنظیمات ناقص» هم ساخته شد. آمار دام سالن‌ها در گزارش روزانه (روزهای گذشته هم) و داشبورد «مرور مزرعه» V1 و قاعده‌های تلفات پویا (پرچم قرمز) هم ساخته شد. پیگیری علت تلفات پرچم قرمز، ترکیب نژاد از والدین، شجره‌نامه گرافیکی و گزارش تلفات (Excel و چاپ A4) و نژاد بره وقتی پدر نامعلوم است و نمای «همه مزرعه‌ها» (جدول مقایسه و نقشه گله) هم ساخته شد. موارد پایانی (شجره، نقش‌ها، نوع نژاد) هم ساخته شد. ۸ مورد از ۹ مورد ضروری این مرحله ساخته شده و منتظر تست شماست. CUR-LIV-007 نیمه‌کاره است (خانه با خط‌چین): خروج دام ساخته شد؛ از شیرگیری و خشک کردن در بخش ۵ مایل‌استون ۴ و مراحل زندگی دام بعد از پاسخ پرسشنامه مزرعه ساخته می‌شود. مایل‌استون ۴ همزمان با تست‌ها شروع شد.',den:'Started (10 Dec). Parts 1 to 10 are built: record and identity, list and Excel, profile, Excel import, moves, weighing and growth chart, exit with the excess-mortality alarm, batch work, breeding groups and breeds (core breeding herd, crossbred animals, breed abbreviation), more animal facts (identity certificate, stars, notes, exit weight, animal tags). The better Excel template and the «setup needed» light are built too. Animal counts per salon in the daily report (past days too) the «farm overview» dashboard V1 and dynamic mortality rules (red flags) are built too. The red-flag death follow-up, breed composition from parents, the ancestry tree and the mortality report (Excel and A4 print) the lamb’s breed when the sire is unknown and the «all farms» view (comparison table and herd map) are built too. The closing items (tree, roles, kind of breed) are built too. 8 of this stage’s 9 required items are built and wait for your test. CUR-LIV-007 is partly built (dashed square): exit is built; weaning and drying off come in milestone 4 part 5, life stages after the farm questionnaire answers. Milestone 4 has started alongside the tests.',
+ {n:3,fa:'دام',en:'Livestock core',state:'test',items:[...range('CUR-LIV',1,7),'CUR-BAT-001','CUR-BREED-001'],dfa:'شروع شد (۱۰ دسامبر). بخش‌های ۱ تا ۱۰ ساخته شد: ثبت دام و شناسه، فهرست و Excel، پروفایل، ورود از Excel، جابجایی، وزن‌کشی و نمودار رشد، خروج دام با هشدار تلفات زیاد، عملیات گروهی، گروه‌های پرورشی و نژاد (گله مولد، آمیخته، مخفف نژاد)، تکمیل اطلاعات دام (گواهی هویت، ستاره، یادداشت، وزن خروج، برچسب‌های دام). بهبود فایل Excel و چراغ «تنظیمات ناقص» هم ساخته شد. آمار دام سالن‌ها در گزارش روزانه (روزهای گذشته هم) و داشبورد «مرور مزرعه» V1 و قاعده‌های تلفات پویا (پرچم قرمز) هم ساخته شد. پیگیری علت تلفات پرچم قرمز، ترکیب نژاد از والدین، شجره‌نامه گرافیکی و گزارش تلفات (Excel و چاپ A4) و نژاد بره وقتی پدر نامعلوم است و نمای «همه مزرعه‌ها» (جدول مقایسه و نقشه گله) هم ساخته شد. موارد پایانی (شجره، نقش‌ها، نوع نژاد) هم ساخته شد. ۸ مورد از ۹ مورد ضروری این مرحله ساخته شده و منتظر تست شماست. CUR-LIV-007 نیمه‌کاره است (خانه با خط‌چین): خروج دام ساخته شد؛ از شیرگیری و خشک کردن در بخش ۵ مایل‌استون ۴ و مراحل زندگی دام بعد از پاسخ پرسشنامه مزرعه ساخته می‌شود. مایل‌استون ۴ همزمان با تست‌ها شروع شد.',den:'Started (10 Dec). Parts 1 to 10 are built: record and identity, list and Excel, profile, Excel import, moves, weighing and growth chart, exit with the excess-mortality alarm, batch work, breeding groups and breeds (core breeding herd, crossbred animals, breed abbreviation), more animal facts (identity certificate, stars, notes, exit weight, animal tags). The better Excel template and the «setup needed» light are built too. Animal counts per salon in the daily report (past days too) the «farm overview» dashboard V1 and dynamic mortality rules (red flags) are built too. The red-flag death follow-up, breed composition from parents, the ancestry tree and the mortality report (Excel and A4 print) the lamb’s breed when the sire is unknown and the «all farms» view (comparison table and herd map) are built too. The closing items (tree, roles, kind of breed) are built too. 8 of this stage’s 9 required items are built and wait for your test. CUR-LIV-007 is partly built (dashed square): exit is built; weaning and drying off come in milestone 4 part 5, life stages after the farm questionnaire answers. Milestone 4 has started alongside the tests.',
   parts:[['ثبت دام و شناسه: پلاک، تاریخچه پلاک، شناسه مرجع','Animal record and identity: tags, tag history, reference id',1],['فهرست، جستجوی پلاک و پیشرفته، خروجی Excel','List, tag and advanced search, Excel export',1],['پروفایل دام و ویرایش با سابقه تغییرات','Animal profile and edits with history',1],['ورود گروهی از Excel با بازبینی','Bulk import from Excel with review',1],['جایگاه فعلی و جابجایی بین سالن‌ها','Current place and moves between salons',1],['وزن‌کشی و نمودار رشد (CUR-LIV-006)، با واحد کیلوگرم یا گرم','Weighing and growth chart (CUR-LIV-006), in kg or g',1],['خروج دام: تلف، کشتار، فروش، دیگر، با علت و برگرداندن؛ هشدار «تلفات بیش از حد»','Animal exit: death, slaughter, sale, other, with reason and undo; the «too many deaths» alarm',1],['فایل Excel ورود دام: برگه راهنما، فهرست کشویی، علامت ستون اجباری','Animal Excel file: guide sheet, drop-down lists, required-column marks',1],['چراغ «تنظیمات ناقص» در سربرگ با ویزارد هر مورد','«Setup needed» light in the header with a wizard per item',1],['نام ستون‌های فایل Excel نرم‌افزار قبلی: شناخته می‌شوند و ستون‌هایی که هنوز وارد نمی‌شوند در بازبینی با دلیل نشان داده می‌شوند (۲۴ دسامبر)','Old software’s Excel column names: recognised, and columns not imported yet are listed with the reason in the review (24 Dec)',1],['عملیات گروهی از فهرست دام: جابجایی، وزن‌کشی، خروج؛ بررسی و نتیجه هر دام (CUR-BAT-001)','Batch work from the herd list: move, weigh, exit; check and result per animal (CUR-BAT-001)',1],['تکمیل اطلاعات دام: گواهی هویت، امتیاز ستاره‌ای، یادداشت‌های تاریخ‌دار، وزن هنگام خروج، برچسب‌های دام با شرط','More animal facts: identity certificate, star rating, dated notes, exit weight, animal tags with criteria',1],['گروه‌های پرورشی و نژاد: گله مولد، دام آمیخته، مخفف نژاد (CUR-BREED-001)','Breeding groups and breeds: core breeding herd, crossbred animals, breed abbreviation (CUR-BREED-001)',1],['آمار دام هر سالن در گزارش روزانه، برای روزهای گذشته هم (از CUR-OPS)','Animal counts per salon in the daily report, past days too (from CUR-OPS)',1],['مجوزهای دام در نقش‌ها و نقش «دامدار»','Livestock permissions in roles and the herd keeper role',1],['آمار زایش، تلف و خروج روز در گزارش روزانه، خودکار و بدون ورود دوباره','The day’s births, deaths and exits in the daily report, automatic with no double entry',1],['داشبورد «مرور مزرعه» (V1، گزینه الف)','«Farm overview» dashboard (V1, option A)',1],['قاعده‌های تلفات پویا با پرچم قرمز در گزارش روزانه و داشبورد','Dynamic mortality rules with red flags in the daily report and dashboard',1],['پیگیری اجباری علت تلفات پرچم قرمز در کارتابل (مدیر می‌بندد، معوق بعد از ۴۸ ساعت)','Mandatory follow-up of red-flag deaths in the home list (a manager closes it, overdue after 48 h)',1],['ترکیب نژاد از والدین (گام ۱۲٫۵٪) و پیشنهاد نام آمیخته','Breed composition from parents (12.5% steps) and a suggested crossbred name',1],['شجره‌نامه گرافیکی در زبانه «خانواده» پروفایل','Graphic ancestry tree in the profile «family» tab',1],['گزارش تلفات از تاریخ تا تاریخ با Excel و چاپ A4 افقی','Mortality report from date to date with Excel and A4 landscape print',1],['نژاد بره وقتی پدر نامعلوم است: نژاد پدر، یا نژاد دستی و ترکیب چند نژاد','Lamb breed when the sire is unknown: the sire’s breed, or a manual breed and a mix',1],['نمودار نمای کلی همه مزرعه‌ها (فقط برای عضو چندمزرعه‌ای)','All-farms overview chart (only for members with several farms)',1],['موارد پایانی: همه نسل‌های شجره‌نامه، ثبت خروج توسط دامدار، ناظر فقط‌دیدنی، نوع نژاد و برچسب «ناخالص»، «آمیخته نامشخص»','Closing items: every tree generation, keepers record exits, read-only observer, kind of breed and the «impure» tag, «unknown mix»',1],['بقیه CUR-LIV-007: از شیرگیری و خشک کردن (مایل‌استون ۴، بخش ۵) و مراحل زندگی دام (بعد از پرسشنامه مزرعه)','Rest of CUR-LIV-007: weaning and drying off (milestone 4, part 5) and animal life stages (after the farm questionnaire)',0]]},
- {n:4,fa:'تولیدمثل و دامپزشکی',en:'Reproduction and veterinary',state:'now',items:[...range('CUR-REP',1,5),...range('CUR-VET',1,2)],dfa:'شروع شد (۲۴ دسامبر)، همزمان با تست‌های مایل‌استون ۳. همه بخش‌ها ساخته شده و روی سرور است، به جز بخش ۶ که منتظر پرسشنامه مزرعه است. بدون فصل زایش ثابت: میش‌ها هر ماه وارد گروه تولیدمثل می‌شوند و چند گروه همزمان در مرحله‌های مختلف‌اند. ترتیب: ۱. ثبت زایش (ساخته شد، منتظر تست)، ۲. پدر احتمالی با درصد (ساخته شد، منتظر تست)، ۳. آبستنی و سونوگرافی و تقویم زایش (ساخته شد، منتظر تست)، ۴. جفت‌گیری و تلقیح و یادآور پروتکل، ذخیره اسپرم، ۵. سقط، از شیرگیری، خشک کردن، ۶. مراحل زندگی بر پایه رویداد (بعد از پرسشنامه)، ۷. دامپزشکی (درمان، واکسن، مصرف دارو از انبار، دوره منع مصرف شیر و گوشت)، ۸. نمودارهای V3 و V4، ۹. داده‌های تولیدمثل نرم‌افزار قبلی.',den:'Started (24 Dec), alongside the milestone 3 tests. Everything is built and on the server except part 6, which waits for the farm questionnaire. No fixed lambing season: ewes join reproduction groups every month and several groups run at once at different stages. Order: 1. birth registration (built, awaiting test), 2. probable sire with a percent (built, awaiting test), 3. pregnancy, sonography and the lambing calendar (built, awaiting test), 4. mating, insemination and protocol reminders, semen stock, 5. abortion, weaning, drying off, 6. event-based life stages (after the questionnaire), 7. veterinary (cases, vaccines, drug use from the warehouse, milk and meat withdrawal), 8. V3 and V4 charts, 9. the old software’s reproduction data.',
+ {n:4,fa:'تولیدمثل و دامپزشکی',en:'Reproduction and veterinary',state:'test',items:[...range('CUR-REP',1,5),...range('CUR-VET',1,2)],dfa:'شروع شد (۲۴ دسامبر)، همزمان با تست‌های مایل‌استون ۳. همه بخش‌ها ساخته شده و روی سرور است، به جز بخش ۶ که منتظر پرسشنامه مزرعه است. بدون فصل زایش ثابت: میش‌ها هر ماه وارد گروه تولیدمثل می‌شوند و چند گروه همزمان در مرحله‌های مختلف‌اند. ترتیب: ۱. ثبت زایش (ساخته شد، منتظر تست)، ۲. پدر احتمالی با درصد (ساخته شد، منتظر تست)، ۳. آبستنی و سونوگرافی و تقویم زایش (ساخته شد، منتظر تست)، ۴. جفت‌گیری و تلقیح و یادآور پروتکل، ذخیره اسپرم، ۵. سقط، از شیرگیری، خشک کردن، ۶. مراحل زندگی بر پایه رویداد (بعد از پرسشنامه)، ۷. دامپزشکی (درمان، واکسن، مصرف دارو از انبار، دوره منع مصرف شیر و گوشت)، ۸. نمودارهای V3 و V4، ۹. داده‌های تولیدمثل نرم‌افزار قبلی.',den:'Started (24 Dec), alongside the milestone 3 tests. Everything is built and on the server except part 6, which waits for the farm questionnaire. No fixed lambing season: ewes join reproduction groups every month and several groups run at once at different stages. Order: 1. birth registration (built, awaiting test), 2. probable sire with a percent (built, awaiting test), 3. pregnancy, sonography and the lambing calendar (built, awaiting test), 4. mating, insemination and protocol reminders, semen stock, 5. abortion, weaning, drying off, 6. event-based life stages (after the questionnaire), 7. veterinary (cases, vaccines, drug use from the warehouse, milk and meat withdrawal), 8. V3 and V4 charts, 9. the old software’s reproduction data.',
   parts:[['ثبت زایش: بره‌ها، مادر، پدر، وزن تولد، آغوز، وضع مادر، ثبت گروهی (ساخته شد، ۲۴ دسامبر)','Birth registration: lambs, dam, sire, birth weight, colostrum, dam state, group entry (built, 24 Dec)',1],['پدر احتمالی بره از گروه پرورشی و تاریخ تولد، با درصد (ساخته شد، ۲۴ دسامبر)','Probable sire from the breeding group and birth date, with a percent (built, 24 Dec)',1],['آبستنی، سونوگرافی گروه و تقویم زایش (ساخته شد، ۲۴ دسامبر)','Pregnancy checks, group sonography and the lambing calendar (built, 24 Dec)',1],['پروتکل‌های تولیدمثل، برنامه گروه و یادآور کارتابل (ساخته شد، ۲۴ دسامبر)','Reproduction protocols, group plans and home reminders (built, 24 Dec)',1],['جفت‌گیری، تلقیح و ذخیره اسپرم، با ویرایش ثبت (ساخته شد، ۲۴ و ۲۵ دسامبر)','Mating, insemination and semen stock, with record edit (built, 24 and 25 Dec)',1],['سقط، از شیرگیری و خشک کردن (ساخته شد، ۲۴ دسامبر)','Abortion, weaning and drying off (built, 24 Dec)',1],['مراحل زندگی بر پایه رویداد (بعد از پرسشنامه مزرعه)','Event-based life stages (after the farm questionnaire)',0],['دامپزشکی: درمان تک و گروهی، مصرف دارو از انبار، دوره منع مصرف شیر و گوشت (CUR-VET-001..002؛ ساخته شد، ۲۵ دسامبر؛ بستن فروش در مایل‌استون ۷)','Veterinary: single and group treatment, drug use from the warehouse, milk and meat withdrawal (CUR-VET-001..002; built Dec 25; sale block in M7)',1],['شجره روی محور زمان (V3) (ساخته شد، ۲۵ دسامبر)','Pedigree on a time axis (V3) (built Dec 25)',1],['خویشاوندی قوچ و میش‌ها و هم‌خونی دام (V4) (ساخته شد، ۲۵ دسامبر)','Ram and ewe kinship and animal inbreeding (V4) (built Dec 25)',1],['تبدیل داده‌های تولیدمثل نرم‌افزار قبلی (ساخته شد، ۲۵ دسامبر؛ انتقال در مایل‌استون ۹)','Converting the old software’s reproduction data (built, 25 Dec; the move is in M9)',1],['باگ‌گیری پایان مایل‌استون در همه بخش‌ها: ۷۰ باگ رفع شد، آزمون Stryker از ۷۴ به ۸۹ درصد رسید (انجام شد، ۲۶ دسامبر)','End-of-milestone bug hunt in all areas: 70 bugs fixed, Stryker score from 74 to 89 percent (done, 26 Dec)',1],['ایمیل سامانه در خود نرم‌افزار، دعوت و رمز موقت با ایمیل، رمز فراموش‌شده از راه مدیر (ساخته شد، ۲۵ دسامبر)','System email inside the app, invitations and temporary passwords by email, forgotten password via the manager (built, 25 Dec)',1],['مدت نشست برای هر شرکت: ۲ ساعت بیکاری، ۱۲ ساعت حداکثر، قابل تغییر و تایید در راه‌اندازی (ساخته شد، ۲۵ دسامبر)','Session length per company: 2 h idle, 12 h max, changeable and confirmed in setup (built, 25 Dec)',1],['راه‌اندازی از همان مرحله نیمه‌کاره ادامه پیدا کند (ساخته شد، ۲۵ دسامبر)','Setup resumes at the unfinished step (built, 25 Dec)',1],['شرکت آزمایشی و تست خودکار آنلاین Playwright روی سرور (ساخته شد، ۲۵ دسامبر)','Sandbox company and automated online Playwright tests on the server (built, 25 Dec)',1],['نقشه مزرعه دوبعدی با تعداد دام و عکس هوایی اختیاری (ساخته شد، ۲۵ دسامبر)','2D farm map with animal counts and an optional aerial photo (built, 25 Dec)',1]]},
- {n:5,fa:'پرسنل و حضور و غیاب',en:'Personnel and attendance',state:'now',items:range('CUR-WORK',1,2),dfa:'هر ۹ بخش ساخته شد و روی سرور است (۲۹ دسامبر)، منتظر تست شما. کارگران بدون حساب هم پرونده و حضور دارند و سرپرست برایشان ثبت می‌کند. مرخصی روزانه و ساعتی با تأیید مدیر مزرعه؛ سقف سالانه فقط هشدار می‌دهد. قاعده‌ها در بخش جدای حقوق و دستمزد است تا حسابداری بررسی کند. GPS اختیاری. محاسبه حقوق و مأموریت در این مایل‌استون نیست.',den:'All 9 parts are built and on the server (29 Dec), waiting for your test. Workers without an account have a file and attendance too, recorded by a supervisor. Daily and hourly leave approved by the farm manager; the yearly cap only warns. The rules sit in a separate payroll section for the accountant. GPS optional. Pay calculation and missions are not part of this milestone.',
+ {n:5,fa:'پرسنل و حضور و غیاب',en:'Personnel and attendance',state:'test',items:range('CUR-WORK',1,2),dfa:'هر ۹ بخش ساخته شد و روی سرور است (۲۹ دسامبر)، منتظر تست شما. کارگران بدون حساب هم پرونده و حضور دارند و سرپرست برایشان ثبت می‌کند. مرخصی روزانه و ساعتی با تأیید مدیر مزرعه؛ سقف سالانه فقط هشدار می‌دهد. قاعده‌ها در بخش جدای حقوق و دستمزد است تا حسابداری بررسی کند. GPS اختیاری. محاسبه حقوق و مأموریت در این مایل‌استون نیست.',den:'All 9 parts are built and on the server (29 Dec), waiting for your test. Workers without an account have a file and attendance too, recorded by a supervisor. Daily and hourly leave approved by the farm manager; the yearly cap only warns. The rules sit in a separate payroll section for the accountant. GPS optional. Pay calculation and missions are not part of this milestone.',
   parts:[['پرونده پرسنل، با حساب یا بدون حساب (ساخته شد، ۲۸ دسامبر)','Personnel files, with or without an account (built, 28 Dec)',1],['بخش جدای حقوق و دستمزد: ساعت کاری، تعطیلات، شیفت، قاعده‌های مرخصی و اضافه‌کاری، نقش حسابدار (ساخته شد، ۲۸ دسامبر)','Separate payroll section: working time, holidays, shifts, leave and overtime rules, accountant role (built, 28 Dec)',1],['ورود و خروج با یک دکمه (ساخته شد، ۲۸ دسامبر)','One-button clock in and out (built, 28 Dec)',1],['ثبت حضور دیگران توسط سرپرست (ساخته شد، ۲۸ دسامبر)','A supervisor records attendance for others (built, 28 Dec)',1],['«نیازمند اصلاح» و درخواست اصلاح (ساخته شد، ۲۸ دسامبر)','Needs correction, and correction requests (built, 28 Dec)',1],['مرخصی روزانه و ساعتی، مانده سالانه (ساخته شد، ۲۸ دسامبر)','Daily and hourly leave, yearly balance (built, 28 Dec)',1],['نمای مدیر و درخواست‌های منتظر (ساخته شد، ۲۸ دسامبر)','Manager view and waiting requests (built, 28 Dec)',1],['«ساعت‌های من»، گزارش، تأیید دوره، Excel و چاپ A4 (ساخته شد، ۲۹ دسامبر)','My hours, report, period approval, Excel and A4 print (built, 29 Dec)',1],['شکار باگ همه ماژول‌ها و Stryker (انجام شد، ۲۹ دسامبر)','Bug hunt over all modules, and Stryker (done, 29 Dec)',1],['پاسخ‌های شما (۳۰ دسامبر): قفل‌های حسابدار و محموله اسپرم، کم شدن استراحت شیفت، قاعده جدا برای هر سال، پاک شدن مکان گوشی، روز ورود و خروج هر قوچ','Your answers (30 Dec): locks for the accountant and used semen, shift break deducted, rules per year, phone places erased, days each ram joins and leaves',1]]},
  {n:6,fa:'خوراک و موجودی',en:'Feed and inventory',items:[...range('CUR-FEED',1,2),...range('CUR-INV',1,2)],state:'now',dfa:'تأیید شد (۳۰ دسامبر)؛ اول فهرست بخش‌ها و سؤال‌ها، بعد ساخت. فهرست کالاها و مواد اولیه از الان آماده است؛ جیره و مصرف خوراک اینجا ساخته می‌شود.',den:'Approved (30 Dec); first the part list and questions, then the build. The items and feed materials catalogue is ready now; rations and feed use are built here.',
   parts:[['فهرست کالاها و مواد اولیه خوراک','Items and feed materials catalogue',1],['جیره و مصرف خوراک (CUR-FEED)','Rations and feed use (CUR-FEED)',0],['موجودی کامل انبار (CUR-INV)','Full warehouse stock (CUR-INV)',0],['نمودار موجودی: میله‌های حداقل و نقشه انبار (V5)','Stock chart: minimum bars and warehouse map (V5)',0]]},
@@ -221,7 +235,7 @@ const M=[
 ];
 const STEPS=[
  ['نصب نسخه 2af9c7e8e روی سرور و تست ANS-1..10 (پاسخ‌های ۳۰ دسامبر شما)','Install 2af9c7e8e on the server and test ANS-1..10 (your answers of 30 Dec)','you'],
- ['مایل‌استون ۶: فهرست بخش‌ها و سؤال‌ها، بعد ساخت','Milestone 6: the part list and questions, then the build','both'],
+ ['پاسخ به ۸ سؤال مایل‌استون ۶، بعد ساخت','Answer the 8 questions of milestone 6, then the build','both'],
  ['تست مایل‌استون ۵ روی سرور (PRS، PAY، ATT، SUP، COR، LVE، NOW، HRS، END)','Test milestone 5 on the server (PRS, PAY, ATT, SUP, COR, LVE, NOW, HRS, END)','you'],
  ['تست دستی کنترل خطای داده (DC-1..12)، سن قوچ (HF-10) و شرکت نمونه (MAIL-10) روی سرور','Test by hand on the server: data control (DC-1..12), sire age (HF-10), sample company (MAIL-10)','you'],
  ['تست بخش‌های ساخته‌شده (فهرست «منتظر تست شما» و سناریوهای TEST-GAPS در ChatGPT)','Test the built parts (the «waiting for your test» list and the TEST-GAPS scenarios in ChatGPT)','you'],
@@ -315,14 +329,28 @@ const TESTS=[
  ['دیدن و باز کردن قفل ورود عضو (۵ رمز اشتباه) در پنجره دسترسی‌های او','See and clear a member sign-in lock (5 wrong passwords) in their access window','۱۱ دسامبر','350a8fb','مسدود','Blocked'],
  ['روی سرور بعد از deploy: سناریوی قفل شدن ورود (۵ رمز اشتباه، پیام صفحه ورود، باز کردن قفل، ورود دوباره، سابقه تغییرات)','On the server after deploy: sign-in lock scenario (5 wrong passwords, login page message, unlock, sign in again, audit)','۱۲ دسامبر','350a8fb','مسدود','Blocked'],
 ];
+/* Long lists open with a few rows; the rest on request. */
+const OPEN=new Set(),FEW=8;
+function long(id,rows,h,row){
+  const all=OPEN.has(id),t=document.getElementById(id);
+  t.innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${(all?rows:rows.slice(0,FEW)).map(e=>`<tr>${row(e).map((c,i)=>`<td data-h="${h[i]}"${c.ltr?' class="ltr"':''}>${c.ltr??c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  let b=document.getElementById(id+'-more');
+  if(!b){b=document.createElement('button');b.id=id+'-more';b.type='button';b.className='chip more';t.parentNode.after(b);b.onclick=()=>{OPEN.has(id)?OPEN.delete(id):OPEN.add(id);texts()}}
+  b.hidden=rows.length<=FEW;b.setAttribute('aria-expanded',all);
+  b.textContent=all?(lang==='fa'?'نمایش کمتر':'Show less'):(lang==='fa'?`نمایش همه ${nf(rows.length)} مورد`:`Show all ${rows.length}`);
+}
 function tests(){
-  const h=lang==='fa'?['بخش','ساخته شده','commit','نتیجه تست ChatGPT (۱۳ دسامبر)']:['Part','Built','Commit','ChatGPT test result (13 Dec)'];
-  document.getElementById('tests').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${TESTS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${lang==='fa'?e[2]:e[2].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('دسامبر','Dec')}</td><td dir="ltr">${e[3]}</td><td>${(lang==='fa'?e[4]:e[5])||''}</td></tr>`).join('')}</tbody>`;
+  const h=lang==='fa'?['بخش','ساخته شده','commit','وضعیت تست']:['Part','Built','Commit','Test state'];
+  long('tests',TESTS,h,e=>[lang==='fa'?e[0]:e[1],lang==='fa'?e[2]:e[2].replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('دسامبر','Dec'),{ltr:e[3]||'—'},(lang==='fa'?e[4]:e[5])||'—']);
 }
 /* Every piece of work added during the project, beyond the 53 required items. [fa, en, when fa, when en, state, stage]
    stage: the milestone it belongs to (shown as added squares in that milestone), or 'x' for the «اکسترا» stage. */
 const EXTRAS=[
- ['بخش جدای حسابداری با داشبورد خودش: بدهی‌ها، مشکل ورود و خروج پول یا کالا (زمانش هنوز معلوم نیست)','A separate accounting area with its own dashboard: debts, problems with money or stock in and out (date not decided yet)','بعداً','Later','later','x'],
+ ['گزینه «استراحت نداشت»: روزی که واقعا استراحت نبوده، با تأیید مدیر استراحت شیفت کم نمی‌شود','«Had no break»: on a day truly without a break the shift break is not deducted, once approved','۳۰ دسامبر','30 Dec','doing',5],
+ ['نوشتن «بدون مکان» کنار ورود و خروج، هنگام بررسی ساعت‌ها','«No location» shown beside a clock-in or clock-out when the hours are checked','۳۰ دسامبر','30 Dec','doing',5],
+ ['مکان گوشی برای ورود و خروج خود شخص اجباری شود (فعلا بدون مکان هم ثبت می‌شود؛ تصمیم شما، ۳۰ دسامبر)','Phone location required for one’s own clock-in and out (accepted without it for now; your decision, 30 Dec)','مرحله آخر، با اپ موبایل','Last stage, with the mobile apps','later','x'],
+ ['اپ اندروید و اپ اپل برای ورود و خروج با GPS گوشی (تصمیم شما، ۳۰ دسامبر)','Android and Apple apps for clocking in and out with the phone’s GPS (your decision, 30 Dec)','مرحله آخر، بعد از همه مایل‌استون‌ها','Last stage, after all milestones','later','x'],
+ ['بخش جدای حسابداری با داشبورد خودش: بدهی‌ها، مشکل ورود و خروج پول یا کالا','A separate accounting area with its own dashboard: debts, problems with money or stock in and out','مایل‌استون ۷','Milestone 7','later',7],
  ['کنترل خطای داده دام: ثبت ناممکن رد می‌شود؛ ثبت مشکوک ذخیره و به «مسئول درستی داده‌ها» خبر داده می‌شود و در صفحه «موارد مشکوک» تا بسته شدن پیگیری می‌شود','Livestock data control: impossible entries are refused; doubtful ones are saved, the responsible member is told and follows them up on the «doubtful cases» page','۲۷ دسامبر','27 Dec','test',4],
  ['نقشه مزرعه: چند لند، کشیدن سالن و انبار با ماوس با طول و عرض واقعی، نمای دوبعدی و سه‌بعدی با تعداد دام (نسخه دوبعدی ساخته شد؛ سه‌بعدی در مایل‌استون ۸)','Farm map: several lands, salons and warehouses drawn with the mouse at real size, 2D and 3D views with animal counts (2D version built; 3D in milestone 8)','۲۵ دسامبر','25 Dec','test','x'],
  ['دعوت تسترها: «در انتظار ورود»، ارسال دوباره دعوت، رمز موقت یک‌باره، و ایمیل واقعی نرم‌افزار با حساب ایمیل نرم‌افزار قبلی','Inviting testers: «waiting for first sign-in», resend invitation, one-time temporary password, and real app email with the old software’s mail account','۲۴ دسامبر','24 Dec','test','x'],
@@ -344,12 +372,12 @@ const EXTRAS=[
  ['متن توافقنامه نسخه ۲ برای شرکت بهسازان فرآیند آرتا، با worker نویسنده توافقنامه','Agreement text v2 for Behsazan Farayand Arta, with the agreement-writer worker','پیش‌نویس ۱۷ دسامبر؛ منتظر نظر وکیل و جاهای خالی','Draft 17 Dec; waiting for the lawyer and the blanks','wait','x'],
  ['کادر بلندتر و خواناتر متن توافقنامه','Taller, more readable agreement text box','ساخته شد ۱۷ دسامبر، منتظر تست شما','Built 17 Dec, awaiting your test','test','x'],
  ['نمونه اولیه wizard با مراحل روشن‌تر، بعد design system و بازطراحی همه wizardها؛ طراحی دوباره تب‌ها؛ فرم وزن راست‌به‌چپ','Wizard prototype with clearer steps, then the design system and all wizards redesigned; tabs redesign; RTL weight form','ایده جمع‌شده؛ در مرحله ساخت بعدی، نمونه wizard اول به تأیید شما می‌رسد','Collected idea; next build step, the wizard prototype goes to you first','wait','x'],
- ['شرکت آزمایشی و تست خودکار مرورگر (Playwright) روی سرور','Sandbox company and automatic browser tests (Playwright) on the server','ساخته شد؛ ۸۷ سناریو را می‌بیند، ۳۷ تا را کامل','Built; touches 87 scenarios, 37 of them fully','done','x'],
+ ['شرکت آزمایشی و تست خودکار مرورگر (Playwright) روی سرور','Sandbox company and automatic browser tests (Playwright) on the server','ساخته شد؛ ۱۰۷ تست','Built; 107 tests','done','x'],
  ['تست‌های بیشتر: Stryker (آخر هر مایل‌استون)، تصویر RTL، تست بار','More testing: Stryker (end of every milestone), RTL screenshots, load test','Stryker تأیید شد؛ بقیه پیشنهاد','Stryker approved; the rest suggested','wait','x'],
  ['رابط انگلیسی و تقویم میلادی','English interface and Gregorian calendar','با تأیید شما','On your go','wait','x'],
  ['منوی پروفایل (آواتار) به سبک دسترسی سریع: چند مورد مهم بزرگ، بقیه کوچک زیر آن‌ها','Avatar menu laid out like quick access: a few big items, the rest small below','بعد از تمام شدن ۷ مورد ناقص','After the 7 open items are done','later','x'],
  ['لینک مدیریت Keycloak در دسترسی سریع تنظیمات (تب جدا)','Keycloak admin link in settings quick access (new tab)','بعد از تمام شدن ۷ مورد ناقص','After the 7 open items are done','later','x'],
- ['حالت تاریک برای کل برنامه','Dark mode for the whole app','با تأیید شما؛ رنگ‌های DS-01 آماده است','On your go; DS-01 colours are ready','wait','x'],
+ ['حالت تاریک برای کل برنامه','Dark mode for the whole app','در پروفایل من، منتظر تست شما','In My profile, awaiting your test','test','x'],
  ['نمادهای رنگی بخش‌ها (Gemini)','Colour section symbols (Gemini)','منتظر تصویرها از طرف شما','Waiting for the images from you','wait','x'],
  ['بازنگری ساختار منوها','Rethink the menu structure','وقتی ماژول‌ها زیاد شوند (تصمیم شما)','When modules grow (your decision)','later','x'],
  ['ماموریت پرسنل','Staff missions','بعد از ۵۳ مورد ضروری','After the 53 required items','later','x'],
@@ -367,7 +395,7 @@ const EXTRAS=[
  ['هشدار «تلفات بیش از حد» در گزارش روزانه','The «too many deaths» alarm in the daily report','ساخته شد ۱۷ دسامبر، منتظر تست شما','Built 17 Dec, awaiting your test','test',3],
  ['واحد وزن کیلوگرم یا گرم کنار خانه وزن','Weight unit kg or g beside the weight field','ساخته شد ۱۵ دسامبر، منتظر تست شما','Built 15 Dec, awaiting your test','test',3],
  ['فایل Excel ورود دام: برگه راهنما، فهرست کشویی، علامت * ستون اجباری','Animal Excel file: guide sheet, drop-downs, * on required columns','ساخته شد ۱۷ دسامبر، منتظر تست شما','Built 17 Dec, awaiting your test','test',3],
- ['نام ستون‌های فایل Excel نرم‌افزار قبلی','Old software’s Excel column names','منتظر نمونه فایل از شما','Waiting for a sample file from you','wait',3],
+ ['نام ستون‌های فایل Excel نرم‌افزار قبلی','Old software’s Excel column names','۲۴ دسامبر','24 Dec','test',3],
  ['چراغ «تنظیمات ناقص» در سربرگ با ویزارد هر مورد','«Setup needed» light in the header with a wizard per item','ساخته شد ۱۷ دسامبر، منتظر تست شما','Built 17 Dec, awaiting your test','test',3],
  ['نمودار نمای کلی مزرعه‌ها (V1)','Farm overview chart (V1)','ساخته شد ۲۰ دسامبر، منتظر تست شما','Built 20 Dec, awaiting your test','test',3],
  ['قاعده‌های تلفات پویا با پرچم قرمز (گونه، جنس، سن، شدت)','Dynamic mortality rules with red flags (species, sex, age, severity)','ساخته شد ۲۰ دسامبر، منتظر تست شما','Built 20 Dec, awaiting your test','test',3],
@@ -375,10 +403,10 @@ const EXTRAS=[
  ['ترکیب نژادی دام از والدین و نام خودکار آمیخته (جدول نژاد آمیخته، نوار ترکیب در پروفایل، پیشنهاد در فرم ثبت)','Breed composition from parents and automatic crossbred name (crossbred table, composition bar on the profile, hint in the create form)','۲۳ دسامبر','23 Dec','test',3],
  ['درختواره گرافیکی اجداد در زبانه «خانواده» (۲ تا ۴ نسل، نوار ترکیب هر جد، حرکت هنگام اشاره)','Graphic ancestry tree in the «family» tab (2 to 4 generations, composition bar per ancestor, hover motion)','۲۳ دسامبر','23 Dec','test',3],
  ['شماره نسخه کم‌رنگ پایین همه صفحه‌ها، حتی قبل از ورود','Faint version number at the bottom of every page, even before login','۲۳ دسامبر','23 Dec','test','x'],
- ['پدر احتمالی بره از روی گروه پرورشی و تاریخ تولد (با درصد)','Probable sire from breeding group and birth date (with percent)','مایل‌استون ۴','Milestone 4','later',4],
- ['شجره روی محور زمان (V3) و ماتریس خویشاوندی (V4)','Pedigree on a time axis (V3) and kinship matrix (V4)','مایل‌استون ۴','Milestone 4','wait',4],
+ ['پدر احتمالی بره از روی گروه پرورشی و تاریخ تولد (با درصد)','Probable sire from breeding group and birth date (with percent)','۲۴ دسامبر','24 Dec','test',4],
+ ['شجره روی محور زمان (V3) و ماتریس خویشاوندی (V4)','Pedigree on a time axis (V3) and kinship matrix (V4)','۲۵ دسامبر','25 Dec','test',4],
  ['فهرست کالاها و مواد اولیه خوراک','Items and feed materials catalogue','۹ دسامبر','9 Dec','test',6],
- ['نمایش گرافیکی موجودی انبار (gauge) و نمودار حداقل (V5)','Graphic stock gauges and minimum chart (V5)','شروع مایل‌استون ۶، منتظر نظر شما','Start of milestone 6, waiting for your answer','wait',6],
+ ['نمایش گرافیکی موجودی انبار (gauge) و نمودار حداقل (V5)','Graphic stock gauges and minimum chart (V5)','مایل‌استون ۶','Milestone 6','later',6],
  ['تأیید فروش دو مرحله‌ای (تحویل‌دهنده، مدیر، پشتیبانی)','Two-step sale approval (deliverer, manager, support)','مایل‌استون ۷','Milestone 7','wait',7],
  ['بررسی و تکمیل فیلدهای فروش نرم‌افزار قبلی','Study and complete the legacy sale fields','مایل‌استون ۷','Milestone 7','wait',7],
  ['اعلان ساعت ۷ صبح برای گزارش روز قبل','7 AM notice for yesterday’s report','مایل‌استون ۸','Milestone 8','later',8],
@@ -387,7 +415,7 @@ const EXTRAS=[
  ['انتقال دام‌ها از سیستم قبلی با تبدیل ساختار','Move the animals from the old system, converted','مایل‌استون ۹','Milestone 9','later',9],
 ];
 const XCOLOR={done:'var(--s2)',test:'var(--untested)',doing:'var(--s1)',wait:'var(--s0)',later:'var(--s0)'};
-const XLABEL={done:['انجام شد','Done'],test:['ساخته شد، منتظر تست شما','Built, waiting for your test'],doing:['در جریان','In progress'],wait:['منتظر تأیید یا ورودی','Waiting for a go or input'],later:['بعداً','Later']};
+const XLABEL={done:['انجام شد','Done'],test:['ساخته شد، منتظر تست شما','Built, waiting for your test'],doing:['در حال ساخت','Being built'],wait:['منتظر تأیید یا ورودی','Waiting for a go or input'],later:['بعداً','Later']};
 const VIZ=[
  {id:'v1',fa:'نمای کلی مزرعه‌ها',en:'Farm overview',kind:'treemap',m:3,sfa:'بعد از ثبت دام',sen:'Once animals exist',
   wfa:'هر مستطیل یک سالن است و اندازه‌اش تعداد دام. با جستجو، روی سالن یا دام زوم می‌شود.',wen:'Each rectangle is a salon, sized by its animals. Search zooms to a salon or animal.'},
@@ -403,7 +431,7 @@ const VIZ=[
 function extras(){
   const h=lang==='fa'?['کار','مرحله','زمان','وضعیت']:['Work','Stage','When','State'];
   const stage=m=>m==='x'?(lang==='fa'?'اکسترا':'Extras'):(lang==='fa'?'مایل‌استون '+nf(m):'Milestone '+m);
-  document.getElementById('extras').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${EXTRAS.map(e=>`<tr><td>${lang==='fa'?e[0]:e[1]}</td><td>${stage(e[5])}</td><td>${lang==='fa'?e[2]:e[3]}</td><td><span class="st ${e[4]}">${XLABEL[e[4]][L()]}</span></td></tr>`).join('')}</tbody>`;
+  long('extras',EXTRAS,h,e=>[lang==='fa'?e[0]:e[1],stage(e[5]),lang==='fa'?e[2]:e[3],`<span class="st ${e[4]}">${XLABEL[e[4]][L()]}</span>`]);
 }
 /* ===== Pages (PO 2026-12-10): roadmap, software structure, project path, release phases ===== */
 const PAGES=[['road','نقشه راه','Roadmap'],['system','ساختار نرم‌افزار','Software structure'],['path','مسیر پروژه','Project path'],['phases','فازهای انتشار','Release phases']];
@@ -474,18 +502,21 @@ const PATH=[
  [1,'DNS، SSL، حساب‌های خانواده، deploy با یک فرمان SSH، پشتیبان‌گیری','DNS, SSL, family accounts, one-command SSH deploy, backups','۱۰ و ۱۱ دسامبر','done'],
  [0,'بسته beta: مدیر کل، توافقنامه، بازخورد، تیکت، تازه‌ها، وضعیت سرور','Beta pack: super user, agreement, feedback, tickets, news, server status','۱۱ و ۱۲ دسامبر','done'],
  [1,'تست خانواده روی سرور و تست با ChatGPT','Family testing on the server and testing with ChatGPT','از ۱۲ دسامبر','now'],
- [0,'مایل‌استون ۳: دام (۸ از ۹ مورد ساخته شد، منتظر تست شما)','Milestone 3: livestock (8 of 9 items built, awaiting your test)','۱۰ تا ۲۳ دسامبر','now'],
- [0,'مایل‌استون ۴: تولیدمثل و دامپزشکی (بخش ۱ ثبت زایش ساخته شد)','Milestone 4: reproduction and veterinary (part 1 birth registration built)','از ۲۴ دسامبر','now'],
- [0,'مایل‌استون‌های ۵ تا ۸: پرسنل، خوراک، فروش، گزارش','Milestones 5 to 8: staff, feed, sales, reports','بعد از تولیدمثل','later'],
+ [0,'مایل‌استون ۳: دام (ساخته شد، منتظر تست شما)','Milestone 3: livestock (built, awaiting your test)','۱۰ تا ۲۳ دسامبر','done'],
+ [0,'مایل‌استون ۴: تولیدمثل و دامپزشکی (ساخته شد؛ مراحل زندگی منتظر پرسشنامه)','Milestone 4: reproduction and veterinary (built; life stages wait for the questionnaire)','۲۴ تا ۲۸ دسامبر','done'],
+ [0,'مایل‌استون ۵: پرسنل و حضور و غیاب (ساخته شد، منتظر تست شما)','Milestone 5: personnel and attendance (built, awaiting your test)','۲۸ تا ۳۰ دسامبر','done'],
+ [0,'مایل‌استون ۶: خوراک و موجودی (منتظر پاسخ سؤال‌ها)','Milestone 6: feed and inventory (waiting for the answers)','از ۳۰ دسامبر','now'],
+ [0,'مایل‌استون‌های ۷ و ۸: فروش و مالی، گزارش‌ها','Milestones 7 and 8: sales and finance, reports','بعد از خوراک','later'],
  [0,'مایل‌استون ۹: انتقال داده‌های قدیمی','Milestone 9: legacy data migration','قبل از انتشار','later'],
  [0,'مایل‌استون ۱۰: ورود شرکت‌ها، عضویت و لایسنس','Milestone 10: company onboarding and licensing','بعد از مایل‌استون ۹','later'],
  [0,'مایل‌استون ۱۱: آزمون کاربر','Milestone 11: user acceptance test','پایان فاز ۱','later'],
  [1,'انتشار اول روی سرور','Release 1 on the server','پایان فاز ۱','later'],
+ [0,'اپ اندروید و اپل برای ورود و خروج، و مکان اجباری','Android and Apple apps for clocking in and out, and a required location','مرحله آخر','later'],
 ];
 const PST={done:['انجام شد','Done','var(--s3)'],now:['در جریان','In progress','var(--s2)'],next:['قدم بعد','Next','#6fa8dc'],later:['بعداً','Later','var(--s0)']};
 function drawPath(){
   const fig=document.getElementById('pathfig');if(!fig||fig.offsetParent===null)return;
-  const W=fig.clientWidth,rtl=lang==='fa',rowH=46,H=PATH.length*rowH+50,narrow=W<700;
+  const W=fig.clientWidth,rtl=lang==='fa',narrow=W<700,rowH=narrow?68:58,H=PATH.length*rowH+50;
   const svg=d3.select('#pathsvg').attr('height',H);svg.selectAll('*').remove();
   const laneX=narrow?[rtl?W-20:20,rtl?W-20:20]:(rtl?[W-24,W*0.5]:[24,W*0.5]);
   const heads=[['ساخت نرم‌افزار','Building the software'],['سرور و تست خانواده','Server and family testing']];
@@ -494,12 +525,9 @@ function drawPath(){
   [0,1].forEach(l=>{const p=pts.filter(q=>q.d[0]===l);for(let i=1;i<p.length;i++){svg.append('line').attr('x1',p[i-1].x).attr('y1',p[i-1].y).attr('x2',p[i].x).attr('y2',p[i].y).attr('stroke',p[i].d[4]==='done'?'var(--s3)':'var(--line)').attr('stroke-width',3).attr('stroke-dasharray',p[i].d[4]==='later'?'5 5':null)}});
   const g=svg.append('g').selectAll('g').data(pts).join('g');
   g.append('circle').attr('cx',p=>p.x).attr('cy',p=>p.y).attr('r',p=>p.d[4]==='now'?10:7).attr('fill',p=>PST[p.d[4]][2]).attr('stroke',p=>p.d[4]==='now'?'var(--band)':'var(--panel)').attr('stroke-width',3);
-  // Text sits on the outer side of each lane (inner side on narrow screens).
-  const side=()=>rtl?-1:1;
-  g.append('text').attr('x',p=>p.x+side(p)*16).attr('y',p=>p.y-3).attr('text-anchor',p=>(side(p)>0)===rtl?'end':'start')
-    .attr('font-size',narrow?12:14).attr('fill','var(--ink)').attr('font-weight',p=>p.d[4]==='now'?700:400).text(p=>lang==='fa'?p.d[1]:p.d[2]);
-  g.append('text').attr('x',p=>p.x+side(p)*16).attr('y',p=>p.y+15).attr('text-anchor',p=>(side(p)>0)===rtl?'end':'start')
-    .attr('font-size',12).attr('fill','var(--mute)').text(p=>`${lang==='fa'?p.d[3]:p.d[3].replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))} · ${PST[p.d[4]][L()]}`);
+  const tw=(narrow?W-24:W/2)-40;
+  g.append('foreignObject').attr('x',p=>rtl?p.x-16-tw:p.x+16).attr('y',p=>p.y-12).attr('width',tw).attr('height',rowH)
+    .append('xhtml:div').attr('class','pathtxt').attr('dir',rtl?'rtl':'ltr').html(p=>`${p.d[4]==='now'?'<b>':''}${lang==='fa'?p.d[1]:p.d[2]}${p.d[4]==='now'?'</b>':''}<small>${lang==='fa'?p.d[3]:p.d[3].replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))}، ${PST[p.d[4]][L()]}</small>`);
   d3.select('#pathkey').selectAll('span').data(Object.values(PST)).join('span').html(d=>`<i style="background:${d[2]};border-color:${d[2]}"></i>${d[L()]}`);
 }
 
@@ -558,10 +586,10 @@ function drawViz(svgEl,kind){
   if(kind==='treemap'){
     const data={children:[{n:fa('مزرعه نمونه','Demo farm'),children:[{n:fa('میش‌های شیری','Milking ewes'),v:240},{n:fa('بره‌ها','Lambs'),v:130},{n:fa('قوچ‌ها','Rams'),v:30}]},{n:fa('مزرعه دوم','Second farm'),children:[{n:fa('بزها','Goats'),v:160},{n:fa('بزغاله‌ها','Kids'),v:70}]}]};
     const root=d3.hierarchy(data).sum(d=>d.v||0);d3.treemap().size([W,H]).paddingInner(3).paddingTop(16).round(true)(root);
-    root.children.forEach((f,i)=>{txt(g.append('text').attr('x',rtl?f.x1-4:f.x0+4).attr('y',f.y0+12).attr('text-anchor',rtl?'end':'start').attr('font-weight',700)).text(f.data.n)});
+    root.children.forEach((f,i)=>{txt(g.append('text').attr('x',rtl?f.x1-4:f.x0+4).attr('y',f.y0+12).attr('text-anchor','start').attr('font-weight',700)).text(f.data.n)});
     const leaf=g.selectAll('g.l').data(root.leaves()).join('g').attr('transform',d=>`translate(${d.x0},${d.y0})`);
     leaf.append('rect').attr('width',d=>d.x1-d.x0).attr('height',d=>d.y1-d.y0).attr('rx',4).attr('fill',(d,i)=>pal[i%pal.length]).attr('opacity',.85);
-    leaf.filter(d=>d.x1-d.x0>56&&d.y1-d.y0>30).append('text').attr('x',d=>rtl?d.x1-d.x0-5:5).attr('y',15).attr('text-anchor',rtl?'end':'start').attr('font-size',11).attr('fill','#10180f').attr('direction',rtl?'rtl':'ltr').text(d=>d.data.n+' '+nf(d.value));
+    leaf.filter(d=>d.x1-d.x0>56&&d.y1-d.y0>30).append('text').attr('x',d=>rtl?d.x1-d.x0-5:5).attr('y',15).attr('text-anchor','start').attr('font-size',11).attr('fill','#10180f').attr('direction',rtl?'rtl':'ltr').text(d=>d.data.n+' '+nf(d.value));
   }
   if(kind==='heat'){
     const rows=[fa('اعضا','Members'),fa('تنظیمات','Settings'),fa('کارهای دوره‌ای','Schedule'),fa('گزارش روزانه','Daily report'),fa('موجودی','Stock'),fa('سابقه','Audit')];
@@ -570,13 +598,13 @@ function drawViz(svgEl,kind){
     const lw=Math.min(110,W*.32),cw=(W-lw)/cols.length,rh=(H-22)/rows.length;
     const x=i=>rtl?W-lw-(i+1)*cw:lw+i*cw, lx=rtl?W-4:4;
     cols.forEach((c,i)=>txt(g.append('text').attr('x',x(i)+cw/2).attr('y',12).attr('text-anchor','middle')).attr('font-size',W<360?9:11).text(c));
-    rows.forEach((r,j)=>{txt(g.append('text').attr('x',lx).attr('y',22+j*rh+rh/2+4).attr('text-anchor',rtl?'end':'start')).text(r);
+    rows.forEach((r,j)=>{txt(g.append('text').attr('x',lx).attr('y',22+j*rh+rh/2+4).attr('text-anchor','start')).text(r);
       cols.forEach((c,i)=>{const n=v[j][i];g.append('rect').attr('x',x(i)+2).attr('y',22+j*rh+2).attr('width',cw-4).attr('height',rh-4).attr('rx',4)
         .attr('fill',n?d3.interpolateRgb('#d8e8dc','#2f7a4a')(Math.min(1,n/3)):'none').attr('stroke',n?'none':'var(--wheat)').attr('stroke-dasharray',n?null:'3 3');
         if(n)g.append('text').attr('x',x(i)+cw/2).attr('y',22+j*rh+rh/2+4).attr('text-anchor','middle').attr('font-size',11).attr('fill',n>1?'#fff':'#10180f').text(nf(n));});});
   }
   if(kind==='tree'){
-    const months=8,pad=14,x=m=>rtl?W-pad-(m/(months-1))*(W-2*pad):pad+(m/(months-1))*(W-2*pad);
+    const months=8,pad=30,x=m=>rtl?W-pad-(m/(months-1))*(W-2*pad):pad+(m/(months-1))*(W-2*pad);
     const N=[{id:'a',m:0,y:.25,n:fa('قوچ ۱۲','Ram 12')},{id:'b',m:0,y:.75,n:fa('میش ۴۰','Ewe 40')},{id:'c',m:3,y:.35,n:fa('میش ۸۸','Ewe 88')},{id:'d',m:3,y:.7,n:fa('قوچ ۹۱','Ram 91')},{id:'e',m:6,y:.2,n:fa('بره ۱۲۰','Lamb 120')},{id:'f',m:7,y:.6,n:fa('بره ۱۳۴','Lamb 134')}];
     const L2=[['a','c'],['b','c'],['a','d'],['b','d'],['c','e'],['d','f'],['c','f']];
     const P=id=>{const n=N.find(z=>z.id===id);return[x(n.m),20+n.y*(H-40)]};
@@ -590,7 +618,7 @@ function drawViz(svgEl,kind){
     const ids=['12','40','88','91','120','134'],k=[[.5,0,.25,.25,.13,.19],[0,.5,.25,.25,.13,.13],[.25,.25,.5,.25,.25,.38],[.25,.25,.25,.5,.13,.38],[.13,.13,.25,.13,.5,.19],[.19,.13,.38,.38,.19,.5]];
     const n=ids.length,lab=22,sz=Math.min((W-lab)/n,(H-lab)/n),ox=rtl?W-lab-sz*n:lab,oy=lab;
     ids.forEach((id,i)=>{txt(g.append('text').attr('x',ox+i*sz+sz/2).attr('y',14).attr('text-anchor','middle')).text(nf(+id));
-      txt(g.append('text').attr('x',rtl?W-2:lab-4).attr('y',oy+i*sz+sz/2+4).attr('text-anchor','end')).text(nf(+id));});
+      txt(g.append('text').attr('x',rtl?W-2:lab-4).attr('y',oy+i*sz+sz/2+4).attr('text-anchor',rtl?'start':'end')).text(nf(+id));});
     k.forEach((r,i)=>r.forEach((v,j)=>{if(i===j){g.append('rect').attr('x',ox+j*sz+1).attr('y',oy+i*sz+1).attr('width',sz-2).attr('height',sz-2).attr('fill','var(--s0)');return}
       g.append('rect').attr('x',ox+j*sz+1).attr('y',oy+i*sz+1).attr('width',sz-2).attr('height',sz-2).attr('rx',3).attr('fill',v>=.25?'#b4432f':v>=.125?'#e9b949':'#d8e8dc');}));
   }
@@ -599,7 +627,7 @@ function drawViz(svgEl,kind){
     const lw=Math.min(90,W*.28),rh=(H-6)/items.length;
     items.forEach((it,i)=>{const w=W-lw-8,sc=d3.scaleLinear().domain([0,it.max]).range([0,w]),y=i*rh+rh*.25,h=rh*.5;
       const bx=v=>rtl?W-lw-sc(v):lw;
-      txt(g.append('text').attr('x',rtl?W-2:2).attr('y',y+h/2+4).attr('text-anchor',rtl?'end':'start')).text(it.n);
+      txt(g.append('text').attr('x',rtl?W-2:2).attr('y',y+h/2+4).attr('text-anchor','start')).text(it.n);
       g.append('rect').attr('x',rtl?W-lw-w:lw).attr('y',y).attr('width',w).attr('height',h).attr('rx',3).attr('fill','var(--s0)');
       g.append('rect').attr('x',bx(it.v)).attr('y',y+h*.2).attr('width',sc(it.v)).attr('height',h*.6).attr('rx',2).attr('fill',it.v<it.min?'#b4432f':'var(--s3)');
       const mx=rtl?W-lw-sc(it.min):lw+sc(it.min);g.append('line').attr('x1',mx).attr('x2',mx).attr('y1',y-3).attr('y2',y+h+3).attr('stroke','var(--ink)').attr('stroke-width',2);});
@@ -608,18 +636,18 @@ function drawViz(svgEl,kind){
 const ALL=M.flatMap(m=>m.items.map(id=>({id,m:m.n})));
 const stageOf=id=>WS.has(id)?2:0;
 /* Walking-skeleton items whose screens the PO has not tested yet (M1 items passed his walkthrough). */
-const UNTESTED=new Set(['NFR-UX-001','NFR-DUP-001','CUR-ORG-001','CUR-ORG-002','CUR-ORG-003','CUR-SET-001','CUR-SET-002','CUR-SCH-001','REP-AUTH-001','REP-NOT-001','CUR-OPS-001','CUR-OPS-002','CUR-LIV-001','CUR-LIV-002','CUR-LIV-003','CUR-LIV-004','CUR-LIV-005','CUR-LIV-006','CUR-BAT-001','CUR-BREED-001']);
+const UNTESTED=new Set(['NFR-UX-001','NFR-DUP-001','CUR-ORG-001','CUR-ORG-002','CUR-ORG-003','CUR-SET-001','CUR-SET-002','CUR-SCH-001','REP-AUTH-001','REP-NOT-001','CUR-OPS-001','CUR-OPS-002','CUR-LIV-001','CUR-LIV-002','CUR-LIV-003','CUR-LIV-004','CUR-LIV-005','CUR-LIV-006','CUR-BAT-001','CUR-BREED-001',...range('CUR-REP',1,5),...range('CUR-VET',1,2),...range('CUR-WORK',1,2)]);
 const untested=id=>stageOf(id)===2&&UNTESTED.has(id);
-/* Partly built (dashed outline): the item's first part works, the rest is planned. CUR-LIV-007: exit is built; weaning and drying off come in M4 part 5, life stages after the farm questionnaire. */
+/* Partly built (dashed outline): the item's first part works, the rest is planned. CUR-LIV-007: exit, weaning and drying off are built; life stages wait for the farm questionnaire. */
 const prepared=new Set(['CUR-INV-001','CUR-INV-002','CUR-LIV-007']);
 /* «We are here» = the latest milestone in progress; the green road ends just past the one before it. */
 const HERE=Math.max(...M.filter(m=>m.state==='now').map(m=>m.n));
 let lang='fa',sel=HERE,filt=0;
 try{lang=localStorage.getItem('ngfms-road-lang')||'fa'}catch(e){}
-const h=location.hash.match(/^#m(\d+)$/);if(h&&+h[1]>=1&&+h[1]<=10)sel=+h[1];
+const h=location.hash.match(/^#m(\d+)$/);if(h&&+h[1]>=1&&+h[1]<=M.length)sel=+h[1];
 const T={
- title:['نقشه راه NGFMS: دام ساخته شد، تولیدمثل شروع شد','NGFMS roadmap: livestock built, reproduction started'],
- sub:['مایل‌استون ۳ (دام) ساخته شد: ۸ از ۹ مورد ضروری، و منتظر تست شماست. مایل‌استون ۴ (تولیدمثل) از ۲۴ دسامبر با ثبت زایش شروع شد و ثبت زایش ساخته شد. خانه‌های راه‌راه زرد ساخته شده‌اند ولی هنوز تست نشده‌اند؛ خانه با خط‌چین نیمه‌کاره است.','Milestone 3 (livestock) is built: 8 of 9 required items, waiting for your test. Milestone 4 (reproduction) started on 24 Dec; birth registration is built. Striped yellow squares are built but not tested yet; a dashed square is partly built.'],
+ title:['نقشه راه NGFMS: پنج مایل‌استون ساخته شد، نوبت خوراک و موجودی','NGFMS roadmap: five milestones built, feed and inventory next'],
+ sub:['پوسته، دام، تولیدمثل، دامپزشکی، پرسنل و حضور ساخته شده و منتظر تست شماست. فقط مراحل زندگی دام مانده که به پرسشنامه مزرعه وابسته است. قدم بعد مایل‌استون ۶، خوراک و موجودی است.','The shell, livestock, reproduction, veterinary, personnel and attendance are built and wait for your test. Only animal life stages remain, which depend on the farm questionnaire. Next is milestone 6, feed and inventory.'],
  hint:['روی هر ایستگاه کلیک کنید تا بخش‌ها و کارهای بعدی آن را ببینید.','Click a station to see its parts and what comes next.'],
  nextTitle:['قدم‌های بعدی به ترتیب','Next steps, in order'],
  nextSub:['برچسب کنار هر قدم می‌گوید چه کسی آن را انجام می‌دهد.','The tag beside each step says who does it.'],
@@ -637,7 +665,7 @@ const T={
  pathSub:['دو مسیر کنار هم: ساخت نرم‌افزار و راه‌اندازی روی سرور برای تست خانواده. رنگ هر نقطه وضعیت آن را نشان می‌دهد.','Two lanes side by side: building the software and setting up the server for family testing. Each dot\'s colour shows its state.'],
  phTitle:['فازهای انتشار (release)','Release phases'],
  phSub:['انتشار اول همان ۵۳ مورد ضروری است. بقیه قابلیت‌ها طبق تصمیم‌های مستندات تحویل در انتشارهای بعدی می‌آیند.','Release 1 is the 53 required items. Other features follow in later releases, as decided in the handoff.'],
- foot:['وضعیت تا ۲۴ دسامبر ۲۰۲۶، از docs/milestones/ROADMAP.md و جدول ۵۰ مورد ضروری H04 و ۳ مورد افزوده شما.','Status as of 24 December 2026, from docs/milestones/ROADMAP.md and the H04 table of 50 required items plus your 3 added.'],
+ foot:['وضعیت تا ۳۰ دسامبر ۲۰۲۶، از docs/milestones/ROADMAP.md و جدول ۵۰ مورد ضروری H04 و ۳ مورد افزوده شما.','Status as of 30 December 2026, from docs/milestones/ROADMAP.md and the H04 table of 50 required items plus your 3 added.'],
 };
 const L=()=>lang==='fa'?0:1;
 const nf=n=>lang==='fa'?n.toLocaleString('fa-IR'):String(n);
@@ -664,16 +692,15 @@ function texts(){
    {fa:'خانه با نقطه: کاری که بعداً به این مرحله اضافه شد',en:'Square with a dot: work added to this stage later',c:'var(--s0)',dot:1}]).join('span').html(d=>`<i class="${d.dot?'cell add':''}" style="background:${d.c}${d.dash?';outline:2px dashed var(--s2);outline-offset:-1px':''}"></i>${d[lang]}`);
   d3.select('#legend').selectAll('span').data([...STAGES,{fa:'ساخته شد، منتظر تست شما',en:'Built, waiting for your test',c:'var(--untested)'}]).join('span').html(d=>`<i style="background:${d.c}"></i>${d[lang]}`);
   d3.select('#steps').selectAll('li').data(STEPS).join('li').html(d=>{const w={you:['شما','You'],me:['Claude','Claude'],both:['هر دو','Both']}[d[2]];return `${lang==='fa'?d[0]:d[1]}<span class="who${d[2]==='me'?' me':''}">${w[L()]}</span>`});
-  d3.select('#chips').selectAll('button').data([...d3.range(0,10),'x']).join('button').attr('class','chip').attr('type','button')
+  d3.select('#chips').selectAll('button').data([0,...M.filter(m=>m.items.length).map(m=>m.n),'x']).join('button').attr('class','chip').attr('type','button')
     .attr('aria-pressed',d=>d===filt).text(d=>d===0?(lang==='fa'?'همه':'All'):d==='x'?(lang==='fa'?'اکسترا':'Extras'):(lang==='fa'?'مایل‌استون '+nf(d):'Milestone '+d))
     .on('click',(e,d)=>{filt=d;texts()});
-  d3.select('#chips').selectAll('button').filter(d=>d===1||d===10).remove();
   waffle();detail();draw();tests();extras();vizCards();tabs();showPage(page);sysDetail();
 }
 
 function detail(){
   const m=M[sel-1],c=counts(m),done=m.parts.filter(p=>p[2]).length;
-  const st=m.state==='done'?['تمام شد','Done']:m.state==='now'?['در جریان','In progress']:['بعداً','Later'];
+  const st=m.state==='done'?['تمام شد','Done']:m.state==='test'?['ساخته شد، منتظر تست شما','Built, waiting for your test']:m.state==='now'?['در جریان','In progress']:['بعداً','Later'];
   const itemsTxt=m.items.length?`${lang==='fa'?'موارد ضروری':'Required items'}: ${nf(m.items.length)} · ${lang==='fa'?'اسکلت کارا':'walking skeleton'}: ${nf(c[2])}`:(m.touch?(lang==='fa'?'پایه چند مورد را گذاشت؛ مالکیتشان در مایل‌استون‌های بعدی است.':'Laid the base for several items owned by later milestones.'):(lang==='fa'?'همه موارد را در بر می‌گیرد.':'Covers all items.'));
   document.getElementById('detail').innerHTML=`<p class="muted">${lang==='fa'?'مایل‌استون '+nf(m.n)+' از '+nf(M.length):'Milestone '+m.n+' of '+M.length} · ${st[L()]}</p>
    <h2>${m[lang]}</h2><p>${lang==='fa'?m.dfa:m.den}</p><p class="muted">${itemsTxt}</p>
@@ -703,10 +730,10 @@ function draw(){
   const W=fig.clientWidth,H=fig.clientHeight,narrow=W<640,rtl=lang==='fa';
   svg.selectAll('*').remove();
   if(!W||!H)return;
-  const pad=narrow?50:70;
+  const pad=narrow?50:84;
   const pts=M.map((m,i)=>{
-    if(narrow){const y=pad+i*(H-2*pad)/9;const x=W/2+Math.sin(i*1.1)*W*0.18*(rtl?-1:1);return[x,y]}
-    const t=i/9,x=rtl?W-pad-t*(W-2*pad):pad+t*(W-2*pad);return[x,H/2+Math.sin(i*0.95)*H*0.16];
+    if(narrow){const y=pad+i*(H-2*pad)/(M.length-1);const x=W/2+Math.sin(i*1.1)*W*0.18*(rtl?-1:1);return[x,y]}
+    const t=i/(M.length-1),x=rtl?W-pad-t*(W-2*pad):pad+t*(W-2*pad);return[x,H/2+Math.sin(i*0.95)*H*0.16];
   });
   const line=d3.line().curve(d3.curveCatmullRom.alpha(.5));
   svg.append('path').attr('d',line(pts)).attr('fill','none').attr('stroke','var(--line)').attr('stroke-width',narrow?10:14).attr('stroke-linecap','round');
@@ -733,11 +760,11 @@ function draw(){
   st.append('text').attr('text-anchor','middle').attr('dy','.35em').attr('font-size',R*0.62).attr('font-weight',700).attr('fill','var(--ink)').text(d=>nf(d.n));
   st.filter(d=>d.state==='now').append('circle').attr('r',R+12).attr('fill','none').attr('stroke','var(--wheat)').attr('stroke-width',2).attr('opacity',.9)
     .append('animate').attr('attributeName','r').attr('values',`${R+8};${R+16};${R+8}`).attr('dur','2.4s').attr('repeatCount','indefinite');
-  st.append('text').attr('class','lbl').attr('font-size',narrow?13:14).attr('fill','var(--ink)').attr('direction',rtl?'rtl':'ltr')
+  st.append('text').attr('class','lbl').attr('font-size',narrow?12.5:14).attr('fill','var(--ink)').attr('direction',rtl?'rtl':'ltr')
     .attr('text-anchor','middle')
     .attr('x',0)
     .attr('y',(d,i)=>narrow?5:(i%2?R+26:-(R+16)))
-    .text(d=>narrow||W>980?d[lang]:(d[lang].length>16?d[lang].slice(0,15)+'…':d[lang]));
+    .text(d=>narrow||W>1150?d[lang]:(d[lang].length>16?d[lang].slice(0,15)+'…':d[lang]));
   if(narrow){st.select('text.lbl').each(function(d,i){const right=pts[i][0]>=W/2;const t=d3.select(this);
       if(right){t.attr('x',-(R+14)).attr('text-anchor',rtl?'start':'end')}else{t.attr('x',R+14).attr('text-anchor',rtl?'end':'start')}})}
   const truck=pts[HERE-1],right=truck[0]>=W/2;
@@ -747,7 +774,7 @@ function draw(){
 }
 function pick(n){sel=n;try{history.replaceState(null,'','#m'+n)}catch(e){location.hash='m'+n}detail();draw();document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
 document.getElementById('lang').addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';try{localStorage.setItem('ngfms-road-lang',lang)}catch(e){}texts()});
-addEventListener('hashchange',()=>{const m=location.hash.match(/^#m(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=10){sel=+m[1];detail();draw()}});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#m(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=M.length){sel=+m[1];detail();draw()}});
 const ro=new ResizeObserver(()=>draw());ro.observe(fig);
 const roViz=new ResizeObserver(()=>vizCards());roViz.observe(document.getElementById('viz'));
 texts();
